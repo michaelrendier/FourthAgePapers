@@ -1,5 +1,7 @@
 # Addendum IX — Bell's Theorem: The Origin Error and the π Contamination
 
+> **RETRACTED 2026-11-28 (ACA-001).** Where this addendum calls GAP = 0.000707 "the mass gap", read: the rounding residue of d*. The text below is kept exactly as written. There is no derivation of the Yang–Mills mass gap in this project: Δ = Ω − d*·ln 10 = 0.000707 is the rounding residue of d* (0.246 against 0.2463072) and no BAO quantity enters it. Record: [`AI_CONSTRUCTION_ARTEFACTS.md`](https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md) · autopsy: `ValaQuenta/archive/ACA-001_bao_mass_gap/README.md` · removed wording: [`INFRACTIONS.md`](https://github.com/michaelrendier/ContextPlease/blob/main/INFRACTIONS.md).
+
 **Author:** Cody Michael Allison  
 **Date:** 2026-06-02  
 **Status:** Active — experimental test proposed  

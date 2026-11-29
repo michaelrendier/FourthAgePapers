@@ -1,5 +1,7 @@
 # Addendum VI — Riemann Hypothesis: Proof Path via Coordinate Geometry and Spectral Theory
 
+> **RETRACTED 2026-11-28 (ACA-001).** Where this addendum relates the 0.000707 gap to the Yang-Mills mass gap, read: it is the rounding residue of d*. The text below is kept exactly as written. There is no derivation of the Yang–Mills mass gap in this project: Δ = Ω − d*·ln 10 = 0.000707 is the rounding residue of d* (0.246 against 0.2463072) and no BAO quantity enters it. Record: [`AI_CONSTRUCTION_ARTEFACTS.md`](https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md) · autopsy: `ValaQuenta/archive/ACA-001_bao_mass_gap/README.md` · removed wording: [`INFRACTIONS.md`](https://github.com/michaelrendier/ContextPlease/blob/main/INFRACTIONS.md).
+
 **Status:** Active research direction. Formal derivations, open problems, and proof strategy outline.  
 **Date:** 2026-05-07  
 **Author:** O Captain My Captain  

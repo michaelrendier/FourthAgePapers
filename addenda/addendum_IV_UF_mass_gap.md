@@ -1,5 +1,7 @@
 # ADDENDUM IV — Ultra Fractal Formulary: Derivation Start Points for Yang-Mills Mass Gap and Berry-Keating / RH
 
+> **RETRACTED 2026-11-28 (ACA-001).** Its statement that GAP = |Ω − d*×ln 10| is the Yang-Mills mass gap regulator is retracted; the Magnet-fractal material is a mapping, not a derivation. The text below is kept exactly as written. There is no derivation of the Yang–Mills mass gap in this project: Δ = Ω − d*·ln 10 = 0.000707 is the rounding residue of d* (0.246 against 0.2463072) and no BAO quantity enters it. Record: [`AI_CONSTRUCTION_ARTEFACTS.md`](https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md) · autopsy: `ValaQuenta/archive/ACA-001_bao_mass_gap/README.md` · removed wording: [`INFRACTIONS.md`](https://github.com/michaelrendier/ContextPlease/blob/main/INFRACTIONS.md).
+
 **Status:** Addendum to the Ainulindalë Conjecture  
 **Date:** 2026-05-03 (framing corrected 2026-05-07)  
 **Author:** O Captain My Captain  

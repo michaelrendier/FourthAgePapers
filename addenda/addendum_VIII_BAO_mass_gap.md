@@ -1,5 +1,7 @@
 # Addendum VIII — BAO as Universal Error Check: Yang-Mills Mass Gap from Acoustic Last Scattering
 
+> **RETRACTED 2026-11-28 (ACA-001).** This addendum's central claim ("BAO is the Yang-Mills mass gap"; "running the BAO derivation backwards yields GAP"; status ESTABLISHED) is retracted: the "backward derivation" is a chain of arrows whose end is its starting constant, and the objections section was never tested. The text below is kept exactly as written. There is no derivation of the Yang–Mills mass gap in this project: Δ = Ω − d*·ln 10 = 0.000707 is the rounding residue of d* (0.246 against 0.2463072) and no BAO quantity enters it. Record: [`AI_CONSTRUCTION_ARTEFACTS.md`](https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md) · autopsy: `ValaQuenta/archive/ACA-001_bao_mass_gap/README.md` · removed wording: [`INFRACTIONS.md`](https://github.com/michaelrendier/ContextPlease/blob/main/INFRACTIONS.md).
+
 **Status:** ESTABLISHED — closes the open gap derivation of Addendum IV  
 **Date:** 2026-05-17  
 **Author:** Cody Michael Allison  

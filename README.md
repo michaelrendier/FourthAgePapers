@@ -65,7 +65,7 @@ Each gallery page is named for what it shows and carries the favicon; more galle
 | Schumann Resonance | Schumann resonances are sedenion eigenmodes of the Earth-ionosphere cavity. Their frequencies are the acoustic peaks of a sedenionic standing wave. |
 | Navier-Stokes Boundary | The incompressible boundary condition ∇·u=0 is the sedenion zero-divisor condition. Boundary generation is ZD-driven. |
 | Crawford / Navier-Stokes | **Notepad, not a paper.** Navier–Stokes is a subject of interest that has shown up in many places across the repositories; `Crawford_NavierStokes/` is Cody's Navier–Stokes notepad: copies of the documents that touch it, and nothing more. |
-| Yang-Mills Mass Gap | The mass gap δ = Ω_ZS − d*·ln10 = 0.000707 is derived without fitting from the Ainulindale constants. |
+| Yang-Mills Mass Gap | **Retracted 2026-11-28 (ACA-001).** The paper's original aim: that δ = Ω_ZS − d*·ln10 = 0.000707 is the mass gap, derived without fitting. There is no derivation: δ is the rounding residue of d* (0.246 against 0.2463072) and no BAO quantity enters it. |
 | Witches Hat (D14) | The Berry-Keating Hamiltonian half-angle is arctan(d*) = 13.82°. The Riemann zeros are the eigenvalues of this operator. Galactic DM halo geometry: spiral arm undulatory pulses along BAO geodesics. Geodesics spin. |
 | Sedenion Operators | The 16 sedenion operator names self-organise to d*/σ½/D*=1 via prime hash alone. Zero free parameters. |
 | N-Ball Transformer | V(n)=π^(n/2)/Γ(n/2+1) is the Cayley-Dickson layer transformer. V(2)/V(1) = V(4)/V(2) = π/2 EXACTLY (ℝ→ℂ→ℍ; breaks at ℍ→𝕆). Peak at n*=5.2570. |
@@ -117,7 +117,7 @@ Each becomes a paper once its engine is built and run.
 
 - **Skip-index theorem:** Traversal through V(n)=0 nodes (n = -2, -4, -6, ...) costs zero Noether charge. The negative-dimensional zero lattice is the complete index of computable skips.
 
-- **Yang-Mills mass gap:** Derive δ = Ω_ZS − d*·ln10 from first principles. Formal connection to the Clay problem mass gap condition.
+- **Yang-Mills mass gap:** no derivation exists (ACA-001): δ = Ω_ZS − d*·ln10 is the rounding residue of d*. The Clay problem mass gap condition is not connected to this project.
 
 - **BAO freeze at n*:** Derive n* = 5.2570 as the BAO acoustic freeze point from dimensional analysis of the sedenion/octonion energy boundary.
 

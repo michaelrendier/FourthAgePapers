@@ -313,3 +313,8 @@ Zero free parameters.
 ## Update 2026-11-19 (c): natural units are a flattening
 
 The CMB total power "π⁴/15 (in natural units)" sets k_B = ħ = c = 1. The number π⁴/15 is the dimensionless integral ∫x³/(eˣ − 1)dx (π emerging from the integral); restoring the units reintroduces the constants that were set to 1 (σ_SB = (π²/60)k⁴/(ħ³c²)). What a unit choice collapses (length–time, action, temperature–energy) and what stays visible after the collapse are set out in `Ainulindale/wiki/142_units_flattening_and_emergence.md` §6. No claim here that π and a unit constant are related.
+
+## Update 2026-11-28: notes on the unwrapping and the horizon
+
+The `pi_derivations` pass added fifteen routes (two kinds of π, emergent and constructed) and rebuilt the Circle Atlas on measured checks; the cavitation face of §5 has no π route of its own (the Rayleigh–Plesset text above is interpretation). The author's readings of the horizon, the unwrapping and the cavitation are kept, as quoted and labelled INTERPRETATION, with the computed results beside them, in [`NOTES_2026-11-28_horizon_unwrapping.md`](NOTES_2026-11-28_horizon_unwrapping.md). Reference added: Kocik (2020), arXiv:2008.04440 (`references/`).
+

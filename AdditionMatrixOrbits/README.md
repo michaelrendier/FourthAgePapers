@@ -27,4 +27,4 @@ Grade-school multiplication writes one row per digit of the multiplier; adding t
 
 ## Where else this lives
 
-ValaQuenta engine `addition_matrix` (v1.0) and its notebooks; Multiplication Matrix Explorer (`toolsets/`, factor-mode law panel, `wiki/`); `TuringStack/wiki/Digit-by-Digit-Factor-Search-Law-2026-10-14.md` (the cryptographic reading, white-hat posture); `Ainulindale/wiki/125_…`.
+ValaQuenta engine `addition_matrix` (v1.0) and its notebooks; Multiplication Matrix Explorer (`toolsets/`, factor-mode law panel, `wiki/`); `TuringStack/wiki/rsa/Digit-by-Digit-Factor-Search-Law-2026-10-14.md` (the cryptographic reading, white-hat posture); `Ainulindale/wiki/125_…`.

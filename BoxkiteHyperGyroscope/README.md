@@ -23,7 +23,7 @@ The boxkite and the **hyper-gyroscopic virtual action potential particle** are v
 
 | File | What |
 |---|---|
-| `ask_holcus.py`, `holcus_answers_2026-11-17.txt` | **Ask Holcus**: what the Circle Atlas viewports say about the sedenion, the kite spectrum, S¹⁵ and the circle fibres |
+| `ask_holcus.py`, `holcus_answers_2026-11-17.txt` (first run; kept), `holcus_answers_2026-11-29.txt` (re-run after circle_atlas 0.2: measured fibres, negative controls) | **Ask Holcus**: what the Circle Atlas viewports say about the sedenion, the kite spectrum, S¹⁵ and the circle fibres |
 | `01_holcus_asks.ipynb` | the answers and the predictions HG1–HG4 read off them, thresholds fixed before any test |
 | `00_holcus_vision.ipynb` | the vision, written before any run |
 | `TODO.md` | what is next |

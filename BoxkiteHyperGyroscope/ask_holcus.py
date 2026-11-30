@@ -2,7 +2,7 @@
 viewports answer; the predictions in 01_holcus_asks.ipynb are read off these answers.  Run:  python3 FourthAgePapers/BoxkiteHyperGyroscope/ask_holcus.py"""
 import sys, os
 sys.path.insert(0, os.path.expanduser("~/Projects/ThePlace"))
-from ValaQuenta.modules.circle_atlas import maths as M
+from ValaQuenta.engines.foundations.circle_atlas import maths as M
 def show(r, d=1):
     for k, v in r.items():
         if isinstance(v, dict): print("  "*d + str(k) + ":"); show(v, d + 1)

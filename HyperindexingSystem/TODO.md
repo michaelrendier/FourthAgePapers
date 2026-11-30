@@ -20,4 +20,4 @@ So the whole text-only alphabet is (0,1):(0,1):(0,1):(0–9), **13 steps × 4 (c
 **Open (to decide when this is built):** what happens to punctuation and white space (a separate small list, or the 34-symbol group that exists now); the digit method (non-semantic: a numeric address, mathematical treatment); how the bits per character compare once punctuation is paid for. **Not to be built until the author says go.**
 
 ## Reference models (author, 2026-11-26)
-Basile (`ValaQuenta/modules/basile`, local only) is a reference model, not a necessary inclusion: a post-hoc attempt at reducing the bits needed to represent text. The Sanderson compression video (arithmetic coding) lives with it; see `citations.md`.
+Basile (`ValaQuenta/engines/language_and_semantics/basile`, local only) is a reference model, not a necessary inclusion: a post-hoc attempt at reducing the bits needed to represent text. The Sanderson compression video (arithmetic coding) lives with it; see `citations.md`.

@@ -1,5 +1,5 @@
-# NOTE (2026-11-30): the maintained, tested engine for this material is ValaQuenta/modules/nightmare_group (the 71 holomorphic c = 24 VOAs checked, the slot map, the Fermat side); the Niemeier gap is
-# ValaQuenta/modules/hypergon_constructibility. This file is kept as written.
+# NOTE (2026-11-30): the maintained, tested engine for this material is ValaQuenta/engines/number_theory_and_crypto/nightmare_group (the 71 holomorphic c = 24 VOAs checked, the slot map, the Fermat side); the Niemeier gap is
+# ValaQuenta/engines/sedenion_algebra/hypergon_constructibility. This file is kept as written.
 """
 Fermat-Monster Bridge Engine
 
@@ -56,7 +56,7 @@ _THEPLACE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 
 if _THEPLACE not in sys.path:
     sys.path.insert(0, _THEPLACE)
 try:
-    from ValaQuenta.modules.t32_nilpotency.maths import prime_nilpotency_report, matched_prime_control
+    from ValaQuenta.engines.foundations.t32_nilpotency.maths import prime_nilpotency_report, matched_prime_control
 except ImportError:
     prime_nilpotency_report = None
     matched_prime_control = None
@@ -511,7 +511,7 @@ def t32_nilpotency_check() -> Dict:
     machinery either. Report the raw correlation, do not oversell it.
     """
     if prime_nilpotency_report is None:
-        return {'error': 'ValaQuenta.modules.t32_nilpotency not importable on this path', 'available': False}
+        return {'error': 'ValaQuenta.engines.foundations.t32_nilpotency not importable on this path', 'available': False}
 
     report = prime_nilpotency_report(MOONSHINE_PRIMES)
     gap_primes = {17, 11, 59, 31, 47}  # exact fillers of e1, e11, e15 per fermat_n_shape_map()

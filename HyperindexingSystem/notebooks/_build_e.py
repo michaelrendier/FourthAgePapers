@@ -14,7 +14,7 @@ hw9  = HW9()
 sw   = load("SemanticWordEngine/hyperwebster.py", "sw"); mo = load("VAPMIP/monad.py", "mo")
 lex  = sw.Lexicon({k: v for k, v in mo._ZERO_CACHE.items() if k <= 50}, path="/dev/null")   # v11 with 50 zeros
 e17  = load("VAPMIP/engines/e17_hyperindexing.py", "e17"); prim16 = e17.primes_up_to_n(16)
-vq   = load("ValaQuenta/modules/hyperwebster/maths.py", "vq")
+vq   = load("ValaQuenta/engines/language_and_semantics/hyperwebster/maths.py", "vq")
 mi   = load("PtolemyDesktop/Archimedes/Maths/MidlineIndex.py", "mi")
 words = ["".join(p) for n in (1, 2, 3) for p in product(string.ascii_lowercase, repeat=n)]
 print(len(words), "words; modules loaded")'''),

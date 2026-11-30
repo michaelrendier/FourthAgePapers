@@ -253,7 +253,7 @@ def crosscheck() -> dict:
             break
     else:
         return {"found": False}
-    from ValaQuenta.modules.addition_matrix import maths as VQ
+    from ValaQuenta.engines.number_theory_and_crypto.addition_matrix import maths as VQ
     me = sys.modules[__name__]
     grid = [(N, k) for N in range(0, 400) for k in (1, 2, 3)]
     return {"found": True,

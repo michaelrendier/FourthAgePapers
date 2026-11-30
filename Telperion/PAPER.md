@@ -25,7 +25,7 @@
 **How the Inside EQUALS the Outside**
 
 v0.100 — 2026-06-26  
-Engine: `ValaQuenta/telperion.py` · `ValaQuenta/zero_lattice.py` · `ValaQuenta/fixed_point.py`  
+Engine: `ValaQuenta/working/engines_pending/telperion.py` · `ValaQuenta/working/engines_pending/zero_lattice.py` · `ValaQuenta/working/engines_pending/fixed_point.py`  
 Notebooks: `FourthAgePapers/Telperion/00–03`
 
 ---

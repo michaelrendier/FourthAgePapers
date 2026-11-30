@@ -119,8 +119,8 @@ rather than from the primes.
 
 ## Engine
 
-`ValaQuenta/modules/angular_rank/` (the 16D oscilloscope) and
-`ValaQuenta/modules/box_kite/` (the Cayley–Dickson table, borrowed not reimplemented).
+`ValaQuenta/engines/sedenion_algebra/angular_rank/` (the 16D oscilloscope) and
+`ValaQuenta/engines/sedenion_algebra/box_kite/` (the Cayley–Dickson table, borrowed not reimplemented).
 
 ## Out of scope
 

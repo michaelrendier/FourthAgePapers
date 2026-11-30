@@ -49,8 +49,8 @@ md("The number of possible signatures is n!, far above 18,278 from n = 8 on, so 
 ])
 
 # ---------------------------------------------------------------- v14 ValaQuenta
-write("v14_valaquenta_module/01_horner_fano_semanticword.ipynb", "# v14 · ValaQuenta `hyperwebster`: Horner index + Fano path + `SemanticWord`\n`ValaQuenta/modules/hyperwebster/maths.py` (git 2026-06-28). The same construction as v00 (`a–z A–Z 0–9…` order, base-97 mixed radix, `char_index % 7` Fano path), packaged as a module.", [
-code('''vq = load("ValaQuenta/modules/hyperwebster/maths.py", "vq")
+write("v14_valaquenta_module/01_horner_fano_semanticword.ipynb", "# v14 · ValaQuenta `hyperwebster`: Horner index + Fano path + `SemanticWord`\n`ValaQuenta/engines/language_and_semantics/hyperwebster/maths.py` (git 2026-06-28). The same construction as v00 (`a–z A–Z 0–9…` order, base-97 mixed radix, `char_index % 7` Fano path), packaged as a module.", [
+code('''vq = load("ValaQuenta/engines/language_and_semantics/hyperwebster/maths.py", "vq")
 w = vq.SemanticWord("hello")
 print(w.horner_idx, w.fano_idx, w.length, w.verify())
 assert vq.horner_decode(vq.horner_encode("Hello, World!"), 13) == "Hello, World!"'''),

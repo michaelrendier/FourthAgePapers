@@ -7,7 +7,7 @@ import sys, os, math
 sys.path.insert(0, os.path.expanduser("~/Projects/ThePlace"))
 import numpy as np, sympy as sp
 from scipy.integrate import solve_ivp
-from ValaQuenta.modules.h_rb_hat import maths as H
+from ValaQuenta.engines.operators.h_rb_hat import maths as H
 M, L, P, g2, g3, u = sp.symbols("M L P g2 g3 u", positive=True)
 # (1) symbolic
 uP = 2 * P / M + 1 / (6 * M)

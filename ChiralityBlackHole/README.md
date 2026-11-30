@@ -61,14 +61,14 @@ Pending — not yet run.
 
 Not yet built. Candidate components, all already-existing, none yet wired
 together for this specific claim:
-- `ValaQuenta/modules/box_kite/maths.py`: `fano_planes()`, `associator`/
+- `ValaQuenta/engines/sedenion_algebra/box_kite/maths.py`: `fano_planes()`, `associator`/
   `associator_defect` (the curvature/parity-sensitive quantities),
   `psl27_order()`.
 - This session's Schwarzschild `g_tt`/`g_rr` reciprocal derivation
   (conversation-only so far, not yet in a file — needs a home, likely a
   new module or an extension of `box_kite/maths.py` rather than a new
   repo-wide engine).
-- `ValaQuenta/modules/add_scale_sign/maths.py`: `ASS.SIGN`, `firing_defect()`
+- `ValaQuenta/engines/foundations/add_scale_sign/maths.py`: `ASS.SIGN`, `firing_defect()`
   — the existing formal treatment of the parity bit this claim leans on.
 
 Open engineering question, first thing to actually build: a function that

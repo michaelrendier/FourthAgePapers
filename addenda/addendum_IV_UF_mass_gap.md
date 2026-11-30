@@ -240,7 +240,7 @@ This is a transcendental equation constraining m in terms of known constants. If
 
     W(π/e · (8 · Ω / (m · (1 − 8/9)²))) = 2 · α_π⁻¹
 
-with p = 4/3 → (1 − 2/p)² = (1 − 3/2)² = 1/4. This is a candidate derivation path for m. Whether m ≈ 0.00070 emerges from this equation has not been evaluated. Added to `gap_candidates()` in `ValaQuenta/modules/berry_keating/maths.py`.
+with p = 4/3 → (1 − 2/p)² = (1 − 3/2)² = 1/4. This is a candidate derivation path for m. Whether m ≈ 0.00070 emerges from this equation has not been evaluated. Added to `gap_candidates()` in `ValaQuenta/engines/riemann_and_primes/berry_keating/maths.py`.
 
 **Status:** Candidate derivation path. Not evaluated numerically.
 

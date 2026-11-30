@@ -1,3 +1,5 @@
+# NOTE (2026-11-30): the maintained, tested engine for this material is ValaQuenta/modules/nightmare_group (the 71 holomorphic c = 24 VOAs checked, the slot map, the Fermat side); the Niemeier gap is
+# ValaQuenta/modules/hypergon_constructibility. This file is kept as written.
 """
 Fermat-Monster Bridge Engine
 

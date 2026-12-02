@@ -1,0 +1,33 @@
+zero file: RiemannHypothesisProof/data/zeros_25000_hp.tsv  rows 25000  first 14.134725141735  last 21942.592430133  sha256 58e1c1f412cc9337067d4c79f1a267aab6f4ebaf8a1f5e1c43415fd59ebe52e6
+
+RMS of psi_true − psi_formula over 3340 values of x in [60.5, 3400.5], zeros placed at Re = s0 (K = number of zeros used)
+  s0      K=   150  K=  1000  K=  5000  K= 25000
+  0.300     8.202     8.045     7.995     7.985
+  0.350     7.304     7.059     6.981     6.963
+  0.400     6.026     5.621     5.491     5.461
+  0.450     4.324     3.573     3.309     3.251
+  0.500     2.996     1.544     0.622     0.184
+  0.550     5.470     4.979     4.826     4.823
+  0.600    11.732    11.829    11.865    11.910
+  0.650    21.543    22.106    22.283    22.375
+  0.700    36.217    37.335    37.679    37.834
+
+argmin over s0 (quadratic fit of RMS² on s0 in [0.40, 0.60]) and the minimum value, per K:
+  K =    150: argmin s0 = 0.47969   grid argmin 0.500   RMS(0.5) = 2.9956   RMS² curvature = 7557.31
+  K =   1000: argmin s0 = 0.47968   grid argmin 0.500   RMS(0.5) = 1.5441   RMS² curvature = 8077.72
+  K =   5000: argmin s0 = 0.47965   grid argmin 0.500   RMS(0.5) = 0.6218   RMS² curvature = 8242.83
+  K =  25000: argmin s0 = 0.47951   grid argmin 0.500   RMS(0.5) = 0.1841   RMS² curvature = 8312.92
+
+CONTROL (what the scan returns if the t_n are NOT the zeros): t_n displaced at random by ±0.45 (K = 5000, seed 20261202)
+  s0      RMS true t   RMS displaced t
+  0.300      7.995      10.235
+  0.400      5.491      10.676
+  0.500      0.622      12.674
+  0.600     11.865      19.608
+  0.700     37.679      37.938
+
+fluctuation of the primes: max |psi(x) − x| over dyadic windows [2^k, 2^(k+1)), slope of ln(max) on ln(x)  (no zeros used)
+  windows (x, max|psi−x|): 32:4.5; 64:6.5; 128:10.5; 256:10.2; 512:15.3; 1024:29.3; 2048:37.6; 4096:48.8; 8192:76.3; 16384:112.8; 32768:173.5; 65536:175.3; 131072:278.1; 262144:433.4; 524288:511.1
+  slope over x = 32 ... 524288: 0.4981;   over x = 4096 ... 524288: 0.4781
+
+elapsed 29 s

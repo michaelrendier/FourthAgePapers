@@ -40,22 +40,67 @@ E11    [Step] Points where the sum changes character, by root-finding on E5 (tes
          2^(−σ) = Σ_(p>2) p^(−σ) (2 carries half) at σ = 1.77954361113118
          2^(−σ) = 3^(−σ) + 5^(−σ)           at σ = 1.10870260837589
 E12    [Cited] Riemann–von Mangoldt explicit formula: ψ(x) = Σ_{p^k ≤ x} ln p = x − Σ_ρ x^ρ/ρ − ln 2π − (1/2) ln(1 − x^(−2)), the sum over the non-trivial zeros ρ of ζ.  A zero with Re ρ = β contributes an oscillation of size x^β.
-E13    [Step] Place zeros at Re = σ₀ with imaginary parts t_n of the first 150 zeros (mpmath.zetazero), compare E12 with the true ψ(x) from a sieve at 849 values of x in [60, 6000]; RMS error against σ₀ (test B5; read from results_sigma_blind_map_2026-12-02.txt, computed by sigma_blind_map.py):
-         σ₀     K = 50     K = 150
-         0.30         9.714       9.392
-         0.35         8.966       8.461
-         0.40         7.934       7.123
-         0.45         6.678       5.355
-         0.48         6.043       4.339
-         0.50         5.887       4.054
-         0.52         6.158       4.486
-         0.55         7.705       6.737
-         0.60        13.643      14.016
-         0.65        24.075      25.853
-         0.70        40.396      44.002
-         slope = 0.503 over x = 32 ... 16384 (an exponent of 1/2 means the error grows as x^(1/2))
-         CHECK: minimum at σ₀ = 0.50 for both K; nothing in the inputs names ½ (t_n from ζ, ψ from the primes, σ₀ scanned)
-E14    [Result] The numbers E10–E13 locate the structure of the object in σ: the sum stops converging at σ = 1 (E9, E10); the Euler product closes at σ = 2 to ln(π²/6) (E6); the primes' own fluctuation sits at the exponent ½ (E13).  In the module the scalar output depends on σ only through the prime sum (E2, E3).
-E15    [Gap] That every non-trivial zero has Re ρ = ½ (the Riemann Hypothesis) is not proved here.  E13 is a measurement over 150 zeros and x ≤ 6,000 (and the exponent 0.503 up to x ≈ 1.6×10⁴).
-E16    [Gap] No step here measures General Relativity, quantum mechanics or Yang–Mills at any σ.  The module's facet_* functions return those names as text; the scalar output has no further σ-dependence than E2.
-steps: 16
+E13    [Given] The zeros: RiemannHypothesisProof/data/zeros_25000_hp.tsv, γ₁ … γ₂₅₀₀₀ to 32 digits, γ₁ = 14.134725…, γ₂₅₀₀₀ = 21942.5924… (T), made in-house by RHP experiments/zeros25k_rerun.py stage A (mpmath siegelz root of each zero).  [INPUT; checked in E14]
+E14    [Check] Independent checks on the file before it is used (zeros25k_checks.py): its sha256 against the hash RHP recorded; the first five zeros against mpmath.zetazero (a different routine); Hardy's Z(t) changes sign across γ_k ± 10⁻⁶ for 60 zeros spread over k = 1 … 25,000 (so ζ(½ + iγ_k) = 0 there); the smooth zero count θ(T)/π + 1 at T = γ₂₅₀₀₀ + 0.035.
+         1. sha256 of the file   58e1c1f412cc9337067d4c79f1a267aab6f4ebaf8a1f5e1c43415fd59ebe52e6
+            RHP results.json A      58e1c1f412cc9337067d4c79f1a267aab6f4ebaf8a1f5e1c43415fd59ebe52e6
+            equal: True
+         2. first 5 zeros against mpmath.zetazero: max |difference| = 4.6839e-31
+         3. Z(t) sign change across gamma_k ± 1e-6 for 60 zeros spread over k = 1 ... 25000: failures 0 []
+         4. T = 21942.6274301: theta(T)/pi + 1 = 24999.6787686   (the zero count is 25000; the difference is S(T) = 0.321231, which Backlund's method bounds and RHP stage B computes)
+         CHECK: hash equal: True; first-5 difference 4.7e-31; sign-change failures 0 of 60
+E15    [Cited] RHP stage A and B (computed there, by RiemannHypothesisProof/experiments/zeros25k_rerun.py; read from results.json now): every one of the 25,000 zeros re-found with a sign change of Z and strictly increasing (A: failures 0, table error ≤ 5.0e-14); Backlund's exact count N(T) = θ(T)/π + 1 + S(T) evaluated at the mid-gap above every 50th zero and above the 25,000th, 500 heights, count wrong at 0 of them, N at the top = 25000, next zero 21942.6611.  A count N(T) equal to the number of zeros found on the line means no zero with 0 < Im ρ < T lies off the line (a computation, not a proof of the Hypothesis for larger T).
+E16    [Step] The scan of E12 on all the zeros: place zeros at Re = σ₀, imaginary parts γ_n from E13, K = 150, 1,000, 5,000, 25,000 of them, true ψ(x) from a sieve, 3,340 values of x in [60.5, 3400.5] (below T/2π = 3492, the range the zeros resolve one integer at a time, RHP stage C); RMS of ψ_true − ψ_formula (zeros25k_scan.py):
+           s0      K=   150  K=  1000  K=  5000  K= 25000
+           0.300     8.202     8.045     7.995     7.985
+           0.350     7.304     7.059     6.981     6.963
+           0.400     6.026     5.621     5.491     5.461
+           0.450     4.324     3.573     3.309     3.251
+           0.500     2.996     1.544     0.622     0.184
+           0.550     5.470     4.979     4.826     4.823
+           0.600    11.732    11.829    11.865    11.910
+           0.650    21.543    22.106    22.283    22.375
+           0.700    36.217    37.335    37.679    37.834
+           K =    150: argmin s0 = 0.47969   grid argmin 0.500   RMS(0.5) = 2.9956   RMS² curvature = 7557.31
+           K =   1000: argmin s0 = 0.47968   grid argmin 0.500   RMS(0.5) = 1.5441   RMS² curvature = 8077.72
+           K =   5000: argmin s0 = 0.47965   grid argmin 0.500   RMS(0.5) = 0.6218   RMS² curvature = 8242.83
+           K =  25000: argmin s0 = 0.47951   grid argmin 0.500   RMS(0.5) = 0.1841   RMS² curvature = 8312.92
+           s0      RMS true t   RMS displaced t
+           0.300      7.995      10.235
+           0.400      5.491      10.676
+           0.500      0.622      12.674
+           0.600     11.865      19.608
+           0.700     37.679      37.938
+         CHECK: RMS at σ₀ = 0.500 falls from 2.996 (K = 150) to 0.184 (K = 25,000); at 0.45 it stays at 3.25 and at 0.55 at 4.82
+E17    [Step] Refinement near the minimum: K = 25,000, σ₀ from 0.480 to 0.520 in steps of 0.001 (zeros25k_refine.py).
+         0.495    0.41495
+         0.496    0.34846
+         0.497    0.28626
+         0.498    0.23241
+         0.499    0.19469
+         0.500    0.18411
+         0.501    0.20561
+         0.502    0.25167
+         0.503    0.31205
+         0.504    0.38038
+         0.505    0.45342
+         grid minimum: s0 = 0.500  RMS = 0.18411
+         local quadratic fit of RMS² on s0 in [0.495, 0.505]: argmin s0 = 0.49978  (curvature 6198)
+         CHECK: grid minimum σ₀ = 0.500, RMS 0.1841; local fit 0.49978
+E18    [Gap] The wide quadratic fit of E16 (RMS² on σ₀ in [0.40, 0.60]) returned 0.4795 for every K.  That is an artefact: RMS²(σ₀) is not a parabola (the response grows like x^(2σ₀), so the left and right slopes differ).  The measurement is the grid minimum (0.500 at step 0.005 and at step 0.001); the local fit in E17 (±0.005) gives 0.49978.  The 0.0002 offset from ½ is below what this method can resolve with a finite K and x ≤ 3,400; it is not a finding.
+E19    [Check] CONTROL (Prime Directive #5: what does the scan return if the zeros are not the zeros?): the same scan with every γ_n displaced at random by up to ±0.45, K = 5,000 (seed 20261202).
+           s0      RMS true t   RMS displaced t
+           0.300      7.995      10.235
+           0.400      5.491      10.676
+           0.500      0.622      12.674
+           0.600     11.865      19.608
+           0.700     37.679      37.938
+         CHECK: with displaced γ_n the RMS at σ₀ = 0.5 is 12.67, against 0.622 for the true γ_n: the minimum belongs to the zeros, not to the method
+E20    [Step] The primes alone, without any zero: the fluctuation max |ψ(x) − x| in dyadic windows [2^k, 2^(k+1)), k = 5 … 19, and the slope of its logarithm on ln x (sieve to 1.5×10⁶).
+           windows (x, max|psi−x|): 32:4.5; 64:6.5; 128:10.5; 256:10.2; 512:15.3; 1024:29.3; 2048:37.6; 4096:48.8; 8192:76.3; 16384:112.8; 32768:173.5; 65536:175.3; 131072:278.1; 262144:433.4; 524288:511.1
+           slope over x = 32 ... 524288: 0.4981;   over x = 4096 ... 524288: 0.4781
+         CHECK: slope 0.4981 over x = 32 … 524,288 (0.4781 over x ≥ 4,096)
+E21    [Result] With 25,000 zeros (:CALCULATED): the error of reconstructing the primes from the zeros is smallest when the zeros are placed at Re = ½.  The minimum is V-shaped: RMS 0.184 at σ₀ = 0.500, 0.415 at 0.495, 0.453 at 0.505, 3.25 at 0.45, 4.82 at 0.55.  It sharpens as K grows: with 150 zeros the minimum value is 2.996 and the V is wide (4.32 at 0.45, 5.47 at 0.55), with 1,000 it is 1.544, with 5,000 it is 0.622 (E16).  It vanishes when the γ_n are displaced (E19: 12.67 at ½).  The size of the primes' own fluctuation grows with slope 0.498 in ln x from x = 32 to 5×10⁵ (0.478 for x ≥ 4,096) (E20).  The step from E2 to here: the scalar output depends on σ only through the prime sum (E3); the prime sum stops converging at σ = 1 (E10); and the primes' own structure is read off at Re = ½.
+E22    [Gap] That every non-trivial zero has Re ρ = ½ (the Riemann Hypothesis) is not proved here.  E15 (cited from RHP) gives a computed statement up to T = 21,942.59 (no zero off the line with 0 < Im ρ < T); E16–E21 measure where the primes sit using those 25,000 zeros and x ≤ 3,400; neither says anything about zeros above T.
+E23    [Gap] No step here measures General Relativity, quantum mechanics or Yang–Mills at any σ.  The module's facet_* functions return those names as text; the scalar output has no further σ-dependence than E2.
+steps: 23

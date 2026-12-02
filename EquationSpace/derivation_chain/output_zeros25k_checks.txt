@@ -1,0 +1,6 @@
+1. sha256 of the file   58e1c1f412cc9337067d4c79f1a267aab6f4ebaf8a1f5e1c43415fd59ebe52e6
+   RHP results.json A      58e1c1f412cc9337067d4c79f1a267aab6f4ebaf8a1f5e1c43415fd59ebe52e6
+   equal: True
+2. first 5 zeros against mpmath.zetazero: max |difference| = 4.6839e-31
+3. Z(t) sign change across gamma_k ± 1e-6 for 60 zeros spread over k = 1 ... 25000: failures 0 []
+4. T = 21942.6274301: theta(T)/pi + 1 = 24999.6787686   (the zero count is 25000; the difference is S(T) = 0.321231, which Backlund's method bounds and RHP stage B computes)

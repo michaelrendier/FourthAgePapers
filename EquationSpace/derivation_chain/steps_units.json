@@ -1,0 +1,158 @@
+[
+ {
+  "id": "F1",
+  "kind": "Given",
+  "text": "A circle has three measures tied by C = π d and d = 2 r.  An arena (a system of units for lengths) is fixed by setting ONE of the three to 1.  [INPUT: the author's statement, 2026-12-02: \"unit circles: diameter of 1 and π, radius of 1 and π, circumference of 1 and π\"]",
+  "uses": [],
+  "shown": [],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "F2",
+  "kind": "Step",
+  "text": "The three arenas, solved from F1, executed.",
+  "uses": [
+   "F1"
+  ],
+  "shown": [
+   "d = 1:  C = pi   d = 1   r = 1/2",
+   "r = 1:  C = 2*pi   d = 2   r = 1",
+   "C = 1:  C = 1   d = 1/pi   r = 1/(2*pi)"
+  ],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "F3",
+  "kind": "Step",
+  "text": "The area π r² of the unit circle in each arena, executed: the same circle, three numbers.",
+  "uses": [
+   "F2"
+  ],
+  "shown": [
+   "d = 1: area = pi/4",
+   "r = 1: area = pi",
+   "C = 1: area = 1/(4*pi)"
+  ],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "F4",
+  "kind": "Step",
+  "text": "Write each F3 area as 2^a · π^b and list the exponent vectors (a, b).  Changing arena shifts the vector by an integer translation (area is a length², so these are twice the shifts of a length).  Executed.",
+  "uses": [
+   "F3"
+  ],
+  "shown": [
+   "d = 1: area = 2^-2 · π^1",
+   "r = 1: area = 2^0 · π^1",
+   "C = 1: area = 2^-2 · π^-1",
+   "shift d=1 → r=1: (2, 0);  d=1 → C=1: (0, -2)"
+  ],
+  "check": "the shifts are integer vectors in the (2, π) directions",
+  "source": null
+ },
+ {
+  "id": "F5",
+  "kind": "Check",
+  "text": "ln 2 and ln π have no integer relation (so the translations of F4 act freely: no two arenas coincide).  PSLQ at 80 and at 160 digits, coefficients up to 10⁸; and the proof: a·ln π = b·ln 2 would make π^a = 2^b rational, but π is transcendental (Lindemann 1882, CITED).",
+  "uses": [
+   "F4"
+  ],
+  "shown": [
+   "PSLQ[ln 2, ln π] at 80 digits: None;  at 160 digits: None"
+  ],
+  "check": "no relation found",
+  "source": "Lindemann 1882 (π transcendental)"
+ },
+ {
+  "id": "F6",
+  "kind": "Step",
+  "text": "The multiplicative relation lattice (PSLQ on [ln v_k], accepted only if it holds at twice the precision; coefficients ≤ 1000, 80 digits) among the 22 constants of irrational_constants.py and the number 2: which integer relations tie them multiplicatively.  Executed with relation_rank(additive=False).",
+  "uses": [
+   "F5"
+  ],
+  "shown": [
+   "independent generators (19): π, e, φ, √2, √3, √5, ln2, ln3, ln5, ln10, γ, ζ(3), G, Ω, K, A, e^π, 2^√2, ρ",
+   "accepted relations: [('d*', {'ln10': 1, 'Ω': -1, 'd*': 1}), ('2', {'√2': -2, '2': 1})]",
+   "rejected (spurious at higher precision): []"
+  ],
+  "check": "2 relations: d* = Ω/ln 10 and 2 = (√2)²; 2 and π are independent of each other and of every other constant in the list",
+  "source": null
+ },
+ {
+  "id": "F7",
+  "kind": "Check",
+  "text": "Planck's constant h drops out of the equation of state: P and E (from the Z of chain part C) do not depend on h.  Executed: ∂P/∂h and ∂E/∂h.",
+  "uses": [
+   "F4"
+  ],
+  "shown": [
+   "P = N/(V*beta) (with β = 1/(k_B T), P = N/(β V))",
+   "∂P/∂h = 0;  ∂E/∂h = 0"
+  ],
+  "check": "0, 0",
+  "source": null
+ },
+ {
+  "id": "F8",
+  "kind": "Check",
+  "text": "k_B is a unit conversion: a change of temperature unit T' = λ T with k_B' = k_B/λ leaves P V = N k_B T unchanged, and in the arena k_B = 1 the law is P V = N T with no constant.  Executed.",
+  "uses": [
+   "F7"
+  ],
+  "shown": [
+   "P V = N k_B T = N*T*k_B;  with T' = λ T, k_B' = k_B/λ: N k_B' T' = N*T*k_B;  with k_B = 1: P V = N*T"
+  ],
+  "check": "0",
+  "source": null
+ },
+ {
+  "id": "F9",
+  "kind": "Cited",
+  "text": "Read now from NIST CODATA (2022 recommended values): k_B = 1.380 649 × 10⁻²³ J K⁻¹ (exact); h = 6.626 070 15 × 10⁻³⁴ J Hz⁻¹ (exact); c = 299 792 458 m s⁻¹ (exact).  'Exact' means the SI fixes the unit by assigning these numbers, as F1 fixes the unit circle by assigning d = 1.",
+  "uses": [
+   "F8"
+  ],
+  "shown": [],
+  "check": null,
+  "source": "https://physics.nist.gov/cgi-bin/cuu/Value?k , ?h , ?c (read 2026-12-02)"
+ },
+ {
+  "id": "F10",
+  "kind": "Result",
+  "text": "C12 (k_B and h cannot be derived) is a unit choice, not a missing derivation: h does not enter the equation of state (F7), and k_B only converts the temperature unit to the energy unit (F8); the SI assigns their numbers (F9).  The same structure is F1–F6: π and 2 enter an arena's numbers through which circle measure is set to 1, and the arenas differ by integer translations in the (2, π) directions of the MULTIPLICATIVE exponent lattice, where 2 and π are independent generators (F5, F6).  In the primon-gas form of the Hamiltonian (energies ln g for generators g; ValaQuenta/modules/h_rb_hat/irrational_constants.py docstring) an arena change is a translation of the occupation numbers N_2 and N_π by integers.  Correction kept: the Hamiltonian the file BUILDS is additive (energies = the constants themselves: π, ln 2, …), where ln 2 is a mode and ln π is not; the translations are symmetries of the multiplicative form, not of the additive one as built.  What remains once the units are fixed are the dimensionless numbers.",
+  "uses": [
+   "F5",
+   "F6",
+   "F7",
+   "F8",
+   "F9"
+  ],
+  "shown": [],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "F11",
+  "kind": "Gap",
+  "text": "Not shown: that this is the 'constants operator' the author is looking for.  What is shown is that (a) the unit-setting constants of physics (k_B, h, c) and the unit-circle normalisations have the same structure (a convention that fixes an arena), and (b) arena changes act on the multiplicative exponent lattice of the constants by integer translations of independent generators 2 and π.  Whether the multiplicative (primon-gas) Hamiltonian with these translations as a symmetry is the operator is a definition to be made, then tested (F12).",
+  "uses": [
+   "F10"
+  ],
+  "shown": [],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "F12",
+  "kind": "Open",
+  "text": "To test next (not run): (i) list the dimensional constants (c, G, ħ, k_B, e …) by the unit each one fixes; the dimensionless combinations (Buckingham π theorem) are the invariants; ask which of the 22 constants of the Irrationality Hamiltonian are such invariants (π, e, φ, √2 … are pure numbers; α is dimensionless); (ii) check that the relation lattice of the Hamiltonian (ln 10 = ln 2 + ln 5; 2φ = √5 + 1; d* = Ω/ln 10) is unchanged by arena translations of the (2, π) directions except where 2 or π occur; (iii) run 'Driving the Boxkite' (VAPMIP/docs/wiki/Driving-the-Boxkite.md) with the arena as one of the controls.",
+  "uses": [],
+  "shown": [],
+  "check": null,
+  "source": null
+ }
+]

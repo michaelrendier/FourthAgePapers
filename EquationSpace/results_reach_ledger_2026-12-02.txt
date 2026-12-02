@@ -1,0 +1,72 @@
+rows 503; parsed 499; L0 (parsed, all primitives allowed) 499 = 99.2 %; unparsed 4
+unparsed kinds: {'unparsed:TypeError': 4}
+kinds among parsed: {'relation': 447, 'identity': 14, 'operator': 38}
+tested relations (numerical covariance): 422
+SCALE-covariant 406 (96.2 %), ADD-covariant 104 (24.6 %), SIGN-covariant 203 (48.1 %)
+scaling-symmetry dimension distribution (SCALE null space): {0: 16, 1: 119, 2: 172, 3: 75, 4: 29, 5: 6, 6: 5}
+address distribution (e_k, k = A1+S2+P4): {0: 14, 1: 2, 2: 163, 3: 40, 6: 141, 7: 62}
+SCALE-covariant share by jurisdiction: {'classical': '88/91', 'continuum': '50/50', 'engineering': '75/77', 'gr': '4/4', 'linear': '44/47', 'numerical': '16/17', 'pure': '71/78', 'qft': '12/12', 'quantum': '18/18', 'relativistic': '10/10', 'statistical': '18/18'}
+LG4 classical 96.7 % vs relativistic 100.0 %
+
+WITNESSES (executed derivations):
+  mechanics (Hamilton flow, generic H)  [generic]
+    Newton's second law: OK
+    linear momentum: OK
+    kinetic energy: OK
+  constant-acceleration kinematics (ADD flow)  [ADD]
+    SUVAT velocity: OK
+    SUVAT displacement: OK
+    SUVAT time-free: OK
+  boost from the dilation flow (R = xp)  [SCALE (R)]
+    Lorentz factor: OK
+    time dilation: OK
+    length contraction: OK
+    relativistic momentum: OK
+    mass–energy equivalence: OK
+    total relativistic energy: OK
+    energy–momentum relation: OK
+    relativistic velocity addition: OK
+    relativistic Doppler: OK
+    relativistic kinetic energy: OK
+  oscillator (SIGN of the red flow / quadratic V)  [SIGN+generic]
+    simple harmonic oscillator: OK
+    natural frequency (mass–spring): OK
+    mass–spring period: OK
+  exponentials (ADD eigenfunction)  [ADD]
+    exponential growth/decay: OK
+    RC circuit decay: OK
+    RL circuit rise: OK
+  calculus rules (D a derivation; theta eigenfunctions)  [ADD+SCALE]
+    power rule: OK
+    product rule: OK
+    quotient rule: OK
+    chain rule: OK
+  Euler formula, Boltzmann entropy (SIGN; SCALE~ADD)  [SIGN/SCALE]
+    Euler's formula: OK
+    Boltzmann entropy: OK
+
+L2 REACHED rows: 28 of 503 = 5.6 %;  engineering rows reached: 0
+L2 by source: {'ADD+SCALE': 4, 'ADD': 6, 'SIGN+generic': 3, 'SIGN/SCALE': 2, 'generic': 3, 'SCALE (R)': 10}
+L2 rows that need Ĥ_RB's own structure (℘, primes, Gamma) rather than the generators or generic mechanics: 0
+L3 reasons: {'definition/identity': 125, 'numerical-scheme': 23, 'other-physics': 155, 'needs-field-space': 66, 'statistical-ensemble': 19, 'engineering-empirical': 85, 'empirical-constant': 2}
+by tier: {'foundations': '10/168', 'physics': '18/195', 'engineering': '0/140'}
+
+NETWORK 1: shared symbols (an edge when two rows share at least k symbols)
+  k >= 1: {"nodes": 499, "edges": 6756, "density": 0.0544, "mean_degree": 27.0782, "median_degree": 23.0, "max_degree": 102, "degree_gini": 0.4729, "isolated": 24, "components": 33, "giant_share": 0.8998, "clustering": 0.5792}
+  k >= 2: {"nodes": 499, "edges": 947, "density": 0.0076, "mean_degree": 3.7956, "median_degree": 2.0, "max_degree": 33, "degree_gini": 0.6831, "isolated": 152, "components": 193, "giant_share": 0.4389, "clustering": 0.371}
+  k >= 3: {"nodes": 499, "edges": 119, "density": 0.001, "mean_degree": 0.477, "median_degree": 0.0, "max_degree": 10, "degree_gini": 0.8298, "isolated": 369, "components": 417, "giant_share": 0.0281, "clustering": 0.0794}
+  the hub symbols (rows containing the symbol): [('a', 38), ('x', 38), ('m', 31), ('n', 30), ('b', 29), ('r', 29), ('v', 28), ('A', 26), ('k', 22), ('Temp', 22), ('h', 20), ('t', 19)]
+
+NETWORK 2: definition dependency (row A uses a symbol that row B defines: A -> B)
+   {"nodes": 499, "edges": 1556, "density": 0.0063, "mean_degree": 6.2004, "median_degree": 4.0, "max_degree": 46, "degree_gini": 0.5579, "isolated": 81, "components": 89, "giant_share": 0.7936, "clustering": 0.0394, "reciprocity": 0.0116, "is_DAG": false, "nontrivial_SCCs": 4, "largest_SCC": 103}
+  symbols defined by more than one row (multi-definition): 73 of 269
+  orientation vs addresses (definition network): {"edges_tested": 1204, "same_address_share": 0.25249169435215946, "null_same_mean": 0.2657039036544851, "null_same_sd": 0.01681638231184305, "z_same": -0.7856748887205769, "xor_hist": [304, 172, 73, 23, 310, 195, 104, 23], "xor_z": [-0.79, -0.75, -0.31, 0.05, 0.07, 0.28, 2.76, -1.13], "orientation_bias": -0.0755813953488372, "null_orientation_mean": 0.0009186046511627905, "z_orientation": -1.2827271865532066}
+  orientation vs addresses (shared-symbol k>=3 network): {"edges_tested": 103, "same_address_share": 0.4368932038834951, "null_same_mean": 0.2675679611650485, "null_same_sd": 0.04728310811622224, "z_same": 3.581093744909129, "xor_hist": [45, 9, 5, 1, 25, 7, 6, 5], "xor_z": [3.58, -1.73, -0.52, -0.6, -0.24, -2.24, 0.06, 1.22]}
+
+NETWORK 3: derivation witnesses: 7 witness nodes, 28 derivation edges; a forest (each reached row has exactly one witness parent): True
+
+CATALOG: 6268 fractal formulas, 4500 distinct loop|bailout skeletons; share of formula PAIRS with an identical skeleton = 0.00171; largest skeleton class 160
+  walk end points (loop): {'+e0': 553, '+e1': 469, '+e2': 393, '+e3': 436, '+e4': 366, '+e5': 248, '+e6': 242, '+e7': 230, '-e0': 559, '-e1': 531, '-e2': 453, '-e3': 597, '-e4': 270, '-e5': 266, '-e6': 247, '-e7': 280}
+
+LG6 selection curve N_eff(sigma) over 20 primes: {0: 20.0, 0.25: 18.467, 0.5: 14.285, 0.75: 9.86, 1: 6.755, 1.5: 3.765, 2: 2.627, 3: 1.789, 5: 1.287, 10: 1.035, 20: 1.001, 50: 1.0}
+LG7: {"mellin_barnes_errors": [1.917842323883754e-33, 1.3508451755529368e-34, 1.615587133892639e-27], "Q2_equals_P_error": 0.0}

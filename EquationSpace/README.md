@@ -50,3 +50,6 @@ Exists: the toolset and sedenion companion above; `emerger`; `bracketing_firing_
 
 ## Standing rules that apply
 Mainstream tests where a test is mainstream; no framework constants unless the maths asks for them; De Marrais / Scalar / Scaled never mixed; Ĥ_RB is the maths name, 0_RB is VAPMIP/Monad-only; failed results stay; one claim; introduction not drafted before discussion.
+
+## Update 2026-12-02 (test 10: 18/19; the reach ledger, the network, the reassessment)
+The 503 rows of `CANONICAL_MATHS.md` ledgered by a grammar registered before the run: 28 reached by executed derivations (5.6 %; none needs ℘, the primes or Γ), 475 placed with a stated reason; SCALE-covariance 96 % (the registered 40–80 % failed); the definition network is sparse (0.63 % directed density, 1.2 % reciprocity) and not aligned with the octonion addresses; Γ as the ADD↔SCALE Mellin overlap and Q² = P on x^s close two open items. `19_results_reach_ledger.md`, `ledger/`, `reach_ledger.py`, `render_graph.py`. Ainulindale wiki 151.

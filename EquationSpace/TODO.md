@@ -38,3 +38,7 @@
 ## Update 2026-11-20 (sedenion locations; the gallery design)
 - Done: `SedenionSpectralRelativity/EquationSpace/sedenion_locations.py` + `results/sedenion_locations.csv`: the A/S/G walk end point of every equation in both catalogs. The hyperindex does NOT point at each equation directly: 20% of each catalog shares its complete word set with another entry; the end points fill 15 (A) and 16 (B) of the 16 reachable (sign, index) values; 2 + 191 entries have no A/S/G letter and so no location; nothing lands above e7 (needs K). 
 - Open: the Equation Space gallery (catalog explorer, the stable-equation trees for F = ma and S = Q/t, the units gallery, the threshold view from the Fermat Monster / Nightmare engine); the author's definition of "stable"; where the gallery lives; K from behaviour.
+
+## Update 2026-12-02 (test 10)
+- Done: the 503-row ledger, the network densities, the σ selection curve, Mellin–Barnes and Q² = P.
+- Open: define "stable" and the fourth generator K with the author; dimension data for the physics rows (G6 per row); the 4 unparsed rows; the 125 definition/identity rows by proof; fractal formulas by source behaviour; the author's own SVG of the tree shape.

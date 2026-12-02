@@ -48,3 +48,12 @@ Reading: the network is **sparse** (0.6 % directed density; 0.1 % when two rows 
 
 ## Next (not done)
 Define "stable" and K (a fourth generator) with the author; replace the symmetry marks by dimension data for the physics rows (G6 for each); the fractal catalog is placed only; ledger the 125 definition/identity rows by proof (a theorem prover pass); detect canonical pairs from source behaviour; an SVG drawn by the author for the shape of the tree (the 2026-11-20 status: "the trees are not what he had in mind").
+
+## Addendum 2026-12-02: is the network an octahedron? (`octahedron_test.py`, not registered; run after the author saw the graph and said "that tree is an octahedron")
+The picture looks like a diamond, but the clusters were placed by me (e0 at the top, e4 and e5 empty, the untested rows at the bottom), so the look is partly layout. Data test: collapse the rows into their address clusters and ask whether the cluster graph is an octahedron (K₂,₂,₂: three "struts", the weakest pairs forming a perfect matching, all other pairs connected), against 1,000 shuffles of the addresses.
+| network, clusters | weakest perfect matching | matched/other density | null (mean ± sd) | p(null ≤ observed) |
+|---|---|---|---|---|
+| definition edges, e0 e2 e3 e6 e7 + untested | (e0 e2) (e3 untested) (e6 e7) | 0.864 | 0.855 ± 0.044 | 0.54 |
+| definition edges, e0 e1 e2 e3 e6 e7 | (e0 e2) (e1 e3) (e6 e7) | 0.721 | 0.652 ± 0.108 | 0.71 |
+| shared symbols k ≥ 3, e0 e2 e3 e6 e7 + untested | (e0 e3) (e2 e7) (e6 untested) | 0.590 | 0.523 ± 0.124 | 0.69 |
+**No octahedral strut structure in the data**: the weakest matching is no weaker than chance. No cube locality either: for the occupied addresses, pairs one generator apart (Hamming distance 1) have mean inter-cluster density 12.2×10⁻³ against 15.2×10⁻³ at distance 2. What IS structural: the address cube {ADD, SCALE, SIGN} has six occupied vertices and two empty ones, e4 and e5 (SIGN without SCALE), so SIGN-covariance never occurs without SCALE. An octahedron-shaped layout of the six occupied vertices would be imposed, not found; the strut pairing (which clusters are opposite) is the author's to name.

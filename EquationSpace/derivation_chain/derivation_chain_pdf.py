@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""derivation_chain_pdf.py -- renders steps_hamiltonian.json and steps_sigma.json as a derivation-chain proof (skill Yoga-cs-paper-code-conventions §12; model: Wiles 1995).
+Layout: assistant note, summary of the whole chain, the MAP (what uses what), the parts (each opens with what it builds and who uses it), the LEDGER (inputs, gaps, open, failed checks).  Nothing is typed in by hand that the engines compute: every shown line is the engine's output."""
+import json, html
+from pathlib import Path
+import matplotlib; matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image, KeepTogether, PageBreak
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib import colors
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]
+for n, f in (("DV", "DejaVuSans.ttf"), ("DVM", "DejaVuSansMono.ttf"), ("DVB", "DejaVuSans-Bold.ttf"), ("DVI", "DejaVuSans-Oblique.ttf")):
+    pdfmetrics.registerFont(TTFont(n, "/usr/share/fonts/truetype/dejavu/" + f))
+from reportlab.pdfbase.pdfmetrics import registerFontFamily
+registerFontFamily("DV", normal="DV", bold="DVB", italic="DVI", boldItalic="DVB")
+B = ParagraphStyle("b", fontName="DV", fontSize=9, leading=12.6, spaceAfter=4)
+BI = ParagraphStyle("bi", parent=B, fontName="DVI", textColor=colors.HexColor("#333333"))
+H1 = ParagraphStyle("h1", fontName="DVB", fontSize=13.5, leading=17, spaceBefore=12, spaceAfter=4, keepWithNext=1)
+T = ParagraphStyle("t", fontName="DVB", fontSize=17, leading=21, spaceAfter=6)
+SH = ParagraphStyle("sh", fontName="DV", fontSize=9, leading=12.4, leftIndent=0, spaceAfter=2)
+MN = ParagraphStyle("mn", fontName="DVM", fontSize=7.4, leading=9.4, leftIndent=14, textColor=colors.HexColor("#1a3a6a"), spaceAfter=0)
+CK = ParagraphStyle("ck", fontName="DVM", fontSize=7.4, leading=9.4, leftIndent=14, textColor=colors.HexColor("#0a6a2a"), spaceAfter=2)
+KC = {"Given": "#b00020", "Cited": "#8a5a00", "Definition": "#444444", "Step": "#1a3a6a", "Check": "#0a6a2a", "Result": "#000000", "Gap": "#b00020", "Open": "#777777"}
+esc = lambda s: html.escape(s, quote=False)
+H = json.loads((HERE / "steps_hamiltonian.json").read_text()); S = json.loads((HERE / "steps_sigma.json").read_text())
+allsteps = {s["id"]: s for s in H + S}
+PARTS = [
+ ("A", "What the Hamiltonian is built from", H, "A", "Builds the Hamiltonian H(q, p) from Newton's second law F = ma in four moves: write the energy as a Lagrangian, take its Euler–Lagrange equation (A3, which is F = ma again), define the momentum, and trade the velocity for the momentum (the Legendre transform, A6–A7).  Used by: every later part (A8 is the pair of equations everything else applies).",
+  "In words: a Hamiltonian is the total energy of a system written as a function of position q and momentum p (mass × velocity).  Hamilton's two equations say how q and p change in time.  They are not new physics: A9 shows they return F = ma."),
+ ("B", "What structure it has", None, "B", "Three facts about the pair of equations A8: energy does not change in time (B1), every quantity's rate of change is one bracket with H (B2, B3), and a cloud of states keeps its volume as it moves (B4).  Used by: C (the ensemble of the ideal gas needs B4), and by the quantum step cited in C13 (B3 is what becomes the commutator).",
+  "In words: the pair (q, p) is a point in a plane called phase space; time evolution slides the point along curves of constant energy without squeezing or stretching areas."),
+ ("C", "What it is used to build", None, "C", "Executed: the harmonic oscillator (C1) and the ideal gas law (C2–C11), the second by using the Hamiltonian of free particles inside the canonical ensemble.  C11 says which input of the earlier F = ma / S = Q/T construction (build_ideal_gas.py, input I3) this derives.  Cited, not executed: quantum mechanics, field theory, general relativity, the Standard Model (C13).",
+  "In words: statistical mechanics averages over many particles; the weight exp(−H/k_B T) says low-energy states are likelier at a given temperature; the average pressure it produces is PV = N k_B T."),
+ ("D", "The Hamiltonian of the module (Ĥ_RB's scalar form)", None, "D", "Applies A8 to the energy the module computes (D1) and finds what σ does to it (D6).  Used by: E (the output is built from this energy times the prime sum).",
+  "In words: the module's energy is x·p + p²/2 + ℘(x), a kinetic term, a dilation term and an elliptic-function potential; the sum over primes multiplies the whole thing by G(σ), which makes time run G times faster and nothing else."),
+ ("E", "From σ_RB to an answer: the scalar output and where the primes sit", S, "E", "Starts from one number σ and ends with: the output (E2–E4), its behaviour near σ = 0 (E7, E8), where it stops converging (E9, E10), the points where it changes character (E11), and where the primes' own fluctuation sits (E12, E13).  Used by: nothing later; the gaps E15 and E16 say what it does not show.",
+  "In words: for σ greater than 1 the sum over primes of p^(−σ) is a finite number (the prime zeta function); at 1 and below it grows without bound.  The 'primes at ½' measurement reconstructs the primes themselves from the zeros of the zeta function and asks at what real part the zeros must be placed to reproduce them."),
+]
+byid_part = {s["id"]: s["id"][0] for s in H + S}
+S1 = [s for s in H if s["id"][0] == "A"]; S2 = [s for s in H if s["id"][0] == "B"]; S3 = [s for s in H if s["id"][0] == "C"]; S4 = [s for s in H if s["id"][0] == "D"]
+PARTSTEPS = {"A": S1, "B": S2, "C": S3, "D": S4, "E": S}
+
+def draw_map():
+    import numpy as np
+    cols = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4}
+    pos = {}; cnt = {k: 0 for k in cols}
+    for s in H + S:
+        c = byid_part[s["id"]]; pos[s["id"]] = (cols[c], -cnt[c]); cnt[c] += 1
+    fig, ax = plt.subplots(figsize=(11, 7.5))
+    col = {"Given": "#ffb3b3", "Cited": "#ffe0a3", "Definition": "#dddddd", "Step": "#b3ccff", "Check": "#b3f0c4", "Result": "#ffffff", "Gap": "#ff8080", "Open": "#eeeeee"}
+    for s in H + S:
+        for u in s["uses"]:
+            if u in pos:
+                (x0, y0), (x1, y1) = pos[u], pos[s["id"]]; ax.annotate("", xy=(x1 - .08, y1), xytext=(x0 + .08, y0), arrowprops=dict(arrowstyle="-", lw=.5, color="#888", alpha=.6))
+    for s in H + S:
+        x, y = pos[s["id"]]; ax.text(x, y, s["id"], ha="center", va="center", fontsize=7, bbox=dict(boxstyle="round,pad=.2", fc=col[s["kind"]], ec="#555", lw=.5))
+    for c, x in cols.items(): ax.text(x, 1.5, "Part " + c, ha="center", fontsize=9, weight="bold")
+    ax.set_xlim(-.5, 4.5); ax.set_ylim(-max(cnt.values()) - 1, 2.2); ax.axis("off")
+    handles = [plt.Line2D([0], [0], marker="s", ls="", mfc=v, mec="#555", label=k) for k, v in col.items()]
+    ax.legend(handles=handles, loc="lower center", ncol=8, fontsize=7, frameon=False, bbox_to_anchor=(.5, -.02))
+    fig.tight_layout(); out = HERE / "chain_map.png"; fig.savefig(out, dpi=150); return out
+
+S_ = []; add = S_.append
+add(Paragraph("A derivation chain: the Hamiltonian, the ideal gas law, and the scalar output of σ_RB", T))
+add(Paragraph("Claude Sonnet 5.5, with the author, 2026-12-02. This page was produced by <font name='DVM'>hamiltonian_primer.py</font> and <font name='DVM'>sigma_chain.py</font> (FourthAgePapers/EquationSpace/derivation_chain/); every executed line below is the engines' own output. Style: derivation chain after Wiles (1995), skill Yoga-cs-paper-code-conventions §12.", BI))
+add(Paragraph("The whole chain, before any step", H1))
+add(Paragraph("<b>Result 1 (C8).</b> <i>The ideal gas law PV = N k_B T follows from</i> Newton's second law (Given A1), the Hamiltonian built from it (A2–A8), the canonical ensemble (Cited C2) and the constant k_B (Assigned C12). <b>Result 2 (C11).</b> This also derives the state-counting entropy that the earlier F = ma / S = Q/T construction had to assume. <b>Result 3 (D6).</b> In the module's scalar Hamiltonian x·p + p²/2 + ℘(x), σ enters only as a time scale G(σ) = Σ p^(−σ). <b>Result 4 (E14).</b> The scalar output is (3061/1200)·Σ p^(−σ); the sum stops converging at σ = 1, the Euler product closes at σ = 2 to π²/6, and the primes' own fluctuation is reproduced best by zeros placed at Re = ½ (a measurement, not a proof: Gap E15). <b>What it does not do (Gaps C12, E15, E16; Open D8):</b> derive k_B, prove the Riemann Hypothesis, measure GR, QM or Yang–Mills, or derive Navier–Stokes.", B))
+add(Paragraph("How to read a step", H1))
+add(Paragraph("Each line is a numbered statement of one <b>kind</b>: <font color='#b00020'><b>Given</b></font> (an input), <font color='#8a5a00'><b>Cited</b></font> (from a named source), <b>Definition</b>, <font color='#1a3a6a'><b>Step</b></font> (derived by the engine here), <font color='#0a6a2a'><b>Check</b></font> (an independent recomputation that must come out as stated), <b>Result</b>, <font color='#b00020'><b>Gap</b></font> (a step that cannot be made; kept) and <b>Open</b> (not attempted). A step lists the numbers it <i>uses</i>; blue lines are the engine's output; the green line is the check.", B))
+add(Paragraph("The map: what uses what", H1))
+mp_ = draw_map(); add(Image(str(mp_), width=500, height=500 * 7.5 / 11))
+add(Paragraph("Each box is a step; a line joins a step to the steps it uses. The first column builds the Hamiltonian (A) from F = ma; the later columns use it.", BI))
+for key, title, _s, part, builds, words in PARTS:
+    add(PageBreak() if key in ("C", "E") else Spacer(1, 2))
+    add(Paragraph(f"Part {key}. {title}", H1)); add(Paragraph(builds, B)); add(Paragraph(words, BI))
+    for st in PARTSTEPS[key]:
+        blk = [Paragraph(f"<font color='{KC[st['kind']]}'><b>{st['id']}</b> [{st['kind']}]</font> {esc(st['text'])}" + (f" <font size=7.5 color='#555555'>(uses {', '.join(st['uses'])})</font>" if st["uses"] else ""), SH)]
+        for line in st["shown"]: blk.append(Paragraph(esc(line).replace("  ", "&nbsp;&nbsp;"), MN))
+        if st["check"]: blk.append(Paragraph("CHECK: " + esc(st["check"]), CK))
+        if st.get("source"): blk.append(Paragraph("source: " + esc(st["source"]), ParagraphStyle("src", parent=MN, fontName="DVI", textColor=colors.HexColor("#8a5a00"))))
+        blk.append(Spacer(1, 3)); add(KeepTogether(blk))
+add(PageBreak()); add(Paragraph("Ledger", H1))
+def ledger(title, kinds):
+    rows = [[title, "text"]] + [[s["id"], esc(s["text"])[:230] + (" …" if len(s["text"]) > 230 else "")] for s in H + S if s["kind"] in kinds]
+    t = Table([[Paragraph(f"<b>{a}</b>", SH), Paragraph(b, ParagraphStyle("c", parent=SH, fontSize=8))] for a, b in rows], colWidths=[50, 460]); t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), .3, colors.grey), ("VALIGN", (0, 0), (-1, -1), "TOP")])); add(t); add(Spacer(1, 6))
+ledger("Inputs (Given)", ("Given",)); ledger("Cited, not executed", ("Cited",)); ledger("Gaps (kept)", ("Gap",)); ledger("Open (not attempted)", ("Open",))
+fails = [s["id"] for s in H + S if s["check"] and "FAILED" in s["check"]]
+n = {k: sum(1 for s in H + S if s["kind"] == k) for k in KC}
+add(Paragraph(f"Failed checks: {', '.join(fails) if fails else 'none'}. Steps: {len(H + S)} ({', '.join(f'{v} {k}' for k, v in n.items())}). Source files: hamiltonian_primer.py, sigma_chain.py, output_*.txt, steps_*.json; external inputs: ValaQuenta/modules/h_rb_hat/maths.py, results_sigma_blind_map_2026-12-02.txt.", B))
+out = HERE / "derivation_chain_hamiltonian_and_sigma_rb.pdf"
+SimpleDocTemplate(str(out), pagesize=A4, leftMargin=42, rightMargin=42, topMargin=38, bottomMargin=38, title="A derivation chain: the Hamiltonian, the ideal gas law, and σ_RB").build(S_); print(out)

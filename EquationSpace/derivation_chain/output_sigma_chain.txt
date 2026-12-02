@@ -1,0 +1,61 @@
+E1     [Given] An input: one real number σ (σ_ζ).  [INPUT]
+E2     [Given] The module's output at (x, p, g₂, g₃) = (1, 1, 1, 0) summed over the first N primes: Out_N(σ) = (E_red + E_blue)·Σ_{p ≤ p_N} p^(−σ), where E_red + E_blue = 3061/1200 and does not depend on the prime.  [Read from maths.sigma_rb_evaluate; checked in E3.]
+E3     [Check] The module's own function equals E·P₂₀(σ) at σ = 0, ½, 1, 2, 5.
+         σ = 0.0: module 51.016666666667   (3061/1200)·Σ p^(−σ) = 51.016666666667
+         σ = 0.5: module 12.727722817265   (3061/1200)·Σ p^(−σ) = 12.727722817265
+         σ = 1.0: module 4.445763027157   (3061/1200)·Σ p^(−σ) = 4.445763027157
+         σ = 2.0: module 1.147117959114   (3061/1200)·Σ p^(−σ) = 1.147117959114
+         σ = 5.0: module 0.091205085504   (3061/1200)·Σ p^(−σ) = 0.091205085504
+         CHECK: max relative difference 2.0e-16
+E4     [Step] Worked input σ = 2: the 20 terms p^(−2) added in order.
+         p =  2: p^(−2) = 0.2500000000
+         p =  3: p^(−2) = 0.1111111111
+         p =  5: p^(−2) = 0.0400000000
+         p =  7: p^(−2) = 0.0204081633
+         p = 11: p^(−2) = 0.0082644628
+         ... 20 terms, P₂₀(2) = 0.449703218209
+         Out₂₀(2) = (3061/1200)·P₂₀(2) = 1.147117959114
+E5     [Cited] Euler product: ζ(s) = Π_p (1 − p^(−s))^(−1) for Re s > 1 (unique factorisation); taking ln and expanding gives the prime zeta function P(s) = Σ_{k ≥ 1} μ(k) ln ζ(k s)/k, μ the Möbius function.
+E6     [Check] Two independent computations of the same number at σ = 2: the sum over primes P(2) (E5 series) and ln ζ(2) = ln(π²/6) from the Euler product over the first 100,000 primes.
+         P(2) = 0.452247347143916   (E5 series)
+         tail beyond p = 71: P(2) − P₂₀(2) = 2.544e-03
+         ln Π_(p ≤ 1,299,709)(1 − p^(−2))^(−1) = 0.497700251257   ln(π²/6) = 0.497700302471
+         CHECK: difference 5.1e-08
+E7     [Step] σ → 0: expand p^(−σ) = exp(−σ ln p), executed.
+         exp(−σ ln p) = ln_p^2*sigma^2/2 - ln_p*sigma + 1 + O(σ³)
+         so Out_N(σ) = (3061/1200)[N − σ Σ ln p + O(σ²)]: flat at (3061/1200)·N with a straight-line deficit of slope (3061/1200) Σ ln p
+E8     [Check] The module's deficit below σ = 0, divided by σ, against the slope in E7.
+         σ = 1e-07: module deficit/σ = 157.096347664   (3061/1200) Σ ln p = 157.096374544
+         σ = 1e-05: module deficit/σ = 157.093683568   (3061/1200) Σ ln p = 157.096374544
+         CHECK: max relative difference 1.7e-05 (the O(σ) term of E7)
+E9     [Cited] Mertens: Σ_{p ≤ x} 1/p = ln ln x + M + o(1); prime number theorem: for σ < 1, Σ_{p ≤ x} p^(−σ) ~ x^(1−σ)/((1−σ) ln x).  So the sum over all primes diverges for σ ≤ 1 and converges for σ > 1 (compare Σ n^(−σ)).
+E10    [Check] Measured growth of the partial sum with N (test B1 of sigma_blind_map.py): the exponent falls to zero only for σ > 1, as E9 says.
+         σ = 0.00: P₁₀₀₀ =   1000.00000  P₁₀₀₀₀₀ = 100000.00000  growth exponent ln(P₁₀₀₀₀₀/P₁₀₀₀)/ln 100 = +1.0000
+         σ = 0.50: P₁₀₀₀ =     26.72147  P₁₀₀₀₀₀ =    196.45225  growth exponent ln(P₁₀₀₀₀₀/P₁₀₀₀)/ln 100 = +0.4332
+         σ = 1.00: P₁₀₀₀ =      2.45741  P₁₀₀₀₀₀ =      2.90615  growth exponent ln(P₁₀₀₀₀₀/P₁₀₀₀)/ln 100 = +0.0364
+         σ = 1.25: P₁₀₀₀ =      1.30863  P₁₀₀₀₀₀ =      1.33676  growth exponent ln(P₁₀₀₀₀₀/P₁₀₀₀)/ln 100 = +0.0046
+         σ = 2.00: P₁₀₀₀ =      0.45223  P₁₀₀₀₀₀ =      0.45225  growth exponent ln(P₁₀₀₀₀₀/P₁₀₀₀)/ln 100 = +0.0000
+E11    [Step] Points where the sum changes character, by root-finding on E5 (test B3).
+         P(σ) = 1                          at σ = 1.39943107935241
+         2^(−σ) = Σ_(p>2) p^(−σ) (2 carries half) at σ = 1.77954361113118
+         2^(−σ) = 3^(−σ) + 5^(−σ)           at σ = 1.10870260837589
+E12    [Cited] Riemann–von Mangoldt explicit formula: ψ(x) = Σ_{p^k ≤ x} ln p = x − Σ_ρ x^ρ/ρ − ln 2π − (1/2) ln(1 − x^(−2)), the sum over the non-trivial zeros ρ of ζ.  A zero with Re ρ = β contributes an oscillation of size x^β.
+E13    [Step] Place zeros at Re = σ₀ with imaginary parts t_n of the first 150 zeros (mpmath.zetazero), compare E12 with the true ψ(x) from a sieve at 849 values of x in [60, 6000]; RMS error against σ₀ (test B5; read from results_sigma_blind_map_2026-12-02.txt, computed by sigma_blind_map.py):
+         σ₀     K = 50     K = 150
+         0.30         9.714       9.392
+         0.35         8.966       8.461
+         0.40         7.934       7.123
+         0.45         6.678       5.355
+         0.48         6.043       4.339
+         0.50         5.887       4.054
+         0.52         6.158       4.486
+         0.55         7.705       6.737
+         0.60        13.643      14.016
+         0.65        24.075      25.853
+         0.70        40.396      44.002
+         slope = 0.503 over x = 32 ... 16384 (an exponent of 1/2 means the error grows as x^(1/2))
+         CHECK: minimum at σ₀ = 0.50 for both K; nothing in the inputs names ½ (t_n from ζ, ψ from the primes, σ₀ scanned)
+E14    [Result] The numbers E10–E13 locate the structure of the object in σ: the sum stops converging at σ = 1 (E9, E10); the Euler product closes at σ = 2 to ln(π²/6) (E6); the primes' own fluctuation sits at the exponent ½ (E13).  In the module the scalar output depends on σ only through the prime sum (E2, E3).
+E15    [Gap] That every non-trivial zero has Re ρ = ½ (the Riemann Hypothesis) is not proved here.  E13 is a measurement over 150 zeros and x ≤ 6,000 (and the exponent 0.503 up to x ≈ 1.6×10⁴).
+E16    [Gap] No step here measures General Relativity, quantum mechanics or Yang–Mills at any σ.  The module's facet_* functions return those names as text; the scalar output has no further σ-dependence than E2.
+steps: 16

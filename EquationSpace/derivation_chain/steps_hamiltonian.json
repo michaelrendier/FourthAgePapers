@@ -1,0 +1,423 @@
+[
+ {
+  "id": "A1",
+  "kind": "Given",
+  "text": "Newton's second law: m q'' = F, with F = −dV/dq for a force that comes from a potential V(q).  [INPUT: the starting point]",
+  "uses": [],
+  "shown": [],
+  "check": null,
+  "source": "Newton 1687 (Principia, Law II); standard"
+ },
+ {
+  "id": "A2",
+  "kind": "Definition",
+  "text": "Kinetic energy T = (1/2) m q'^2 and Lagrangian L(q, q') = T − V(q).",
+  "uses": [
+   "A1"
+  ],
+  "shown": [],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "A3",
+  "kind": "Step",
+  "text": "Euler–Lagrange equation d/dt (∂L/∂q') − ∂L/∂q = 0, executed on L of A2.",
+  "uses": [
+   "A2"
+  ],
+  "shown": [
+   "d/dt(∂L/∂q') − ∂L/∂q = m*Derivative(q(t), (t, 2)) + Derivative(V(q(t)), q(t))"
+  ],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "A4",
+  "kind": "Check",
+  "text": "A3 is Newton's law A1: m q'' + V'(q) = 0, i.e. m q'' = −dV/dq = F.",
+  "uses": [
+   "A1",
+   "A3"
+  ],
+  "shown": [
+   "A3 − (m q'' + V'(q)) = 0"
+  ],
+  "check": "0",
+  "source": null
+ },
+ {
+  "id": "A5",
+  "kind": "Definition",
+  "text": "Momentum p = ∂L/∂q' (the conjugate momentum).  Here p = m q'.",
+  "uses": [
+   "A2"
+  ],
+  "shown": [
+   "∂L/∂q' = m*qd"
+  ],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "A6",
+  "kind": "Definition",
+  "text": "Legendre transform: H(q, p) = p q' − L, with q' eliminated using A5.  This is the Hamiltonian.",
+  "uses": [
+   "A5"
+  ],
+  "shown": [],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "A7",
+  "kind": "Step",
+  "text": "Executed Legendre transform.",
+  "uses": [
+   "A2",
+   "A5",
+   "A6"
+  ],
+  "shown": [
+   "H(q, p) = V(q) + p^2/(2*m)"
+  ],
+  "check": "H = p²/2m + V(q) (the total energy)",
+  "source": null
+ },
+ {
+  "id": "A8",
+  "kind": "Step",
+  "text": "Hamilton's equations: q' = ∂H/∂p,  p' = −∂H/∂q, executed on A7.",
+  "uses": [
+   "A7"
+  ],
+  "shown": [
+   "q' = p/m",
+   "p' = -Derivative(V(q), q)"
+  ],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "A9",
+  "kind": "Check",
+  "text": "Hamilton's equations return Newton: q'' = d/dt(p/m) = p'/m = −V'(q)/m, so m q'' = −V' = F (A1).  The Hamiltonian form is F = ma rewritten, not new physics.",
+  "uses": [
+   "A1",
+   "A8"
+  ],
+  "shown": [
+   "m q'' from A8 = -Derivative(V(q), q)   (A1 says −V'(q))"
+  ],
+  "check": "0",
+  "source": null
+ },
+ {
+  "id": "B1",
+  "kind": "Step",
+  "text": "Energy is conserved: dH/dt = (∂H/∂q) q' + (∂H/∂p) p' = (∂H/∂q)(∂H/∂p) + (∂H/∂p)(−∂H/∂q) = 0.",
+  "uses": [
+   "A8"
+  ],
+  "shown": [
+   "dH/dt = 0"
+  ],
+  "check": "0",
+  "source": null
+ },
+ {
+  "id": "B2",
+  "kind": "Definition",
+  "text": "Poisson bracket {f, g} = ∂f/∂q ∂g/∂p − ∂f/∂p ∂g/∂q.",
+  "uses": [],
+  "shown": [],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "B3",
+  "kind": "Step",
+  "text": "{q, p} = 1, and any quantity's rate of change is f' = {f, H}, executed on f = q and f = p.",
+  "uses": [
+   "A8",
+   "B2"
+  ],
+  "shown": [
+   "{q, p} = 1",
+   "{q, H} = p/m   (= q')",
+   "{p, H} = -Derivative(V(q), q)   (= p')"
+  ],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "B4",
+  "kind": "Step",
+  "text": "Liouville: the Hamiltonian flow in phase space (q, p) has zero divergence: ∂q'/∂q + ∂p'/∂p = ∂²H/∂q∂p − ∂²H/∂p∂q.  So a cloud of states keeps its phase-space volume.",
+  "uses": [
+   "A8"
+  ],
+  "shown": [
+   "divergence = 0"
+  ],
+  "check": "0",
+  "source": null
+ },
+ {
+  "id": "C1",
+  "kind": "Step",
+  "text": "Harmonic oscillator, V = k q²/2: Hamilton's equations give q' = p/m, p' = −k q; q = cos(ω t) with ω = √(k/m) solves m q'' + k q = 0.",
+  "uses": [
+   "A8",
+   "A9"
+  ],
+  "shown": [
+   "residual of m q'' + k q for q = cos(√(k/m) t): 0",
+   "ω = sqrt(k)/sqrt(m)"
+  ],
+  "check": "0",
+  "source": null
+ },
+ {
+  "id": "C2",
+  "kind": "Cited",
+  "text": "The canonical ensemble: a system at temperature T has probability ∝ exp(−β H) with β = 1/(k_B T), phase-space cells of size h per degree of freedom, and N identical particles divided by N!.  [This is a postulate of statistical mechanics, not derived from F = ma; what it adds is the link from H to heat.]",
+  "uses": [],
+  "shown": [],
+  "check": null,
+  "source": "Gibbs 1902, Elementary Principles in Statistical Mechanics; Landau & Lifshitz, Statistical Physics §31"
+ },
+ {
+  "id": "C3",
+  "kind": "Definition",
+  "text": "Ideal gas: H = Σ_i p_i²/(2m) (no V: free particles in a box of volume V; the walls are A9's elastic collisions).",
+  "uses": [
+   "A7"
+  ],
+  "shown": [],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "C4",
+  "kind": "Step",
+  "text": "One momentum integral ∫ exp(−β p²/2m) dp, executed.",
+  "uses": [
+   "C2",
+   "C3"
+  ],
+  "shown": [
+   "∫ = sqrt(2)*sqrt(pi)*sqrt(m)/sqrt(beta)"
+  ],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "C5",
+  "kind": "Step",
+  "text": "One particle in three dimensions: Z₁ = (V/h³)(2π m/β)^{3/2}.",
+  "uses": [
+   "C4"
+  ],
+  "shown": [
+   "Z1 = 2*sqrt(2)*pi^(3/2)*V*m^(3/2)/(beta^(3/2)*h^3)"
+  ],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "C6",
+  "kind": "Cited",
+  "text": "Stirling: ln N! ≈ N ln N − N for large N.",
+  "uses": [],
+  "shown": [],
+  "check": null,
+  "source": "Stirling; any analysis text"
+ },
+ {
+  "id": "C7",
+  "kind": "Step",
+  "text": "Free energy F = −k_B T ln Z and the pressure P = −∂F/∂V, executed.",
+  "uses": [
+   "C5",
+   "C6"
+  ],
+  "shown": [
+   "P = N*T*k_B/V"
+  ],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "C8",
+  "kind": "Check",
+  "text": "PV = N k_B T: the ideal gas law.",
+  "uses": [
+   "C7"
+  ],
+  "shown": [
+   "P V − N k_B T = 0"
+  ],
+  "check": "0",
+  "source": null
+ },
+ {
+  "id": "C9",
+  "kind": "Step",
+  "text": "Mean energy E = −∂ ln Z/∂β, executed (beta symbolic).",
+  "uses": [
+   "C5",
+   "C6"
+  ],
+  "shown": [
+   "E = 3*N/(2*beta)  = 3*N*T*k_B/2"
+  ],
+  "check": "(3/2) N k_B T",
+  "source": null
+ },
+ {
+  "id": "C10",
+  "kind": "Step",
+  "text": "Entropy S = −∂F/∂T, written in terms of E = (3/2) N k_B T (C9); its slopes are the second operation S = Q/T.",
+  "uses": [
+   "C7",
+   "C9"
+  ],
+  "shown": [
+   "∂S/∂E = 3*N*k_B/(2*E_s)   (must equal 1/T = 3 N k_B/(2E))",
+   "∂S/∂V = N*k_B/V   (must equal P/T = N k_B/V)"
+  ],
+  "check": "0, 0",
+  "source": null
+ },
+ {
+  "id": "C11",
+  "kind": "Result",
+  "text": "The state-counting entropy S = k(N ln V + (3N/2) ln E) + S₀ assumed in build_ideal_gas.py (input I3) is now derived: C10 gives its derivatives, from the Hamiltonian of C3 and the canonical ensemble C2.  The remaining input of the ideal-gas chain is the postulate C2 and the constant k_B.",
+  "uses": [
+   "C8",
+   "C10"
+  ],
+  "shown": [],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "C12",
+  "kind": "Gap",
+  "text": "k_B (and h) cannot be derived from F = ma, S = Q/T or the Hamiltonian: they are the constants that fix the units of T and of phase-space cells. ASSIGNED: k_B = 1.380649×10⁻²³ J/K (CODATA, exact since 2019).",
+  "uses": [
+   "C2"
+  ],
+  "shown": [],
+  "check": null,
+  "source": "CODATA 2018 / SI 2019"
+ },
+ {
+  "id": "C13",
+  "kind": "Cited",
+  "text": "Used to build, not executed here: (i) quantum mechanics: replace the Poisson bracket by the commutator, {f, g} → [f, g]/(iħ): then B3's {q, p} = 1 becomes [q, p] = iħ and f' = {f, H} becomes the Heisenberg equation (Dirac 1925–26); (ii) field theory: H becomes an integral over a Hamiltonian density; (iii) general relativity has a Hamiltonian form (Arnowitt–Deser–Misner 1959); (iv) the Standard Model's Hamiltonian is the sum of gauge-field and matter terms.",
+  "uses": [],
+  "shown": [],
+  "check": null,
+  "source": "Dirac, Proc. R. Soc. A 109 (1925); Arnowitt–Deser–Misner 1959; Weinberg, QFT I"
+ },
+ {
+  "id": "D1",
+  "kind": "Given",
+  "text": "The module's energies at one prime: E_red + E_blue = x·p + p²/2 + ℘(x; g₂, g₃) (maths.red_energy, maths.blue_energy).  [Read from ValaQuenta/modules/h_rb_hat/maths.py; checked numerically in D2.]",
+  "uses": [],
+  "shown": [],
+  "check": null,
+  "source": "ValaQuenta/modules/h_rb_hat/maths.py"
+ },
+ {
+  "id": "D2",
+  "kind": "Check",
+  "text": "At (x, p, g₂, g₃) = (1, 1, 1, 0) and σ = 0 with one prime the module returns E_red + E_blue; this is 3061/1200.",
+  "uses": [
+   "D1"
+  ],
+  "shown": [
+   "maths.sigma_rb_evaluate(0, 1, 1, n_primes=1) total = 2.5508333333333333;  3061/1200 = 2.5508333333333333"
+  ],
+  "check": "difference 0.00e+00",
+  "source": null
+ },
+ {
+  "id": "D3",
+  "kind": "Step",
+  "text": "Treat D1 as a Hamiltonian H(x, p) and apply A8, executed.",
+  "uses": [
+   "A8",
+   "D1"
+  ],
+  "shown": [
+   "x' = ∂H/∂p = p_m + x",
+   "p' = −∂H/∂x = -p_m - Derivative(wp(x), x)"
+  ],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "D4",
+  "kind": "Step",
+  "text": "Eliminate p: x'' = (∂x'/∂x) x' + (∂x'/∂p) p'.",
+  "uses": [
+   "D3"
+  ],
+  "shown": [
+   "x'' = x - Derivative(wp(x), x)"
+  ],
+  "check": "x'' = x − ℘'(x)",
+  "source": null
+ },
+ {
+  "id": "D5",
+  "kind": "Definition",
+  "text": "The σ-weighted Hamiltonian H_G = G·H with G(σ) = Σ_p p^(−σ) (the coupling the sum multiplies the energies by).",
+  "uses": [
+   "D1"
+  ],
+  "shown": [],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "D6",
+  "kind": "Step",
+  "text": "Hamilton's equations for H_G; σ enters only as G.",
+  "uses": [
+   "A8",
+   "D5"
+  ],
+  "shown": [
+   "x'' = G^2*(x - Derivative(wp(x), x))"
+  ],
+  "check": "G²(x − ℘'(x)): σ rescales time and does nothing else",
+  "source": null
+ },
+ {
+  "id": "D7",
+  "kind": "Result",
+  "text": "What the chain says about Ĥ_RB's scalar form: it is a one-degree-of-freedom Hamiltonian of the standard kind A7 with the dilation term x·p added and ℘ as the potential; σ is a time scale G(σ) (D6).  The x·p term is the generator of the dilation x → e^s x; in D3 it is what puts the +x (and the +p) into x' = x + p, and so the growth term +x into x'' = x − ℘'(x).  Nothing in D1–D6 produces General Relativity, Yang–Mills or quantum mechanics: those need the extensions listed in C13.",
+  "uses": [
+   "D4",
+   "D6",
+   "C13"
+  ],
+  "shown": [],
+  "check": null,
+  "source": null
+ },
+ {
+  "id": "D8",
+  "kind": "Open",
+  "text": "Not attempted in this chain: (a) a derivation of the Euler/Navier–Stokes equations from the Hamiltonian chain (needs a continuum limit and a Newtonian-viscosity constitutive input); (b) the geostrophic balance from F = ma in a rotating frame; (c) any facet of Σ_RB.",
+  "uses": [],
+  "shown": [],
+  "check": null,
+  "source": null
+ }
+]

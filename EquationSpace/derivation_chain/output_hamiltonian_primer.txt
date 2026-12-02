@@ -1,0 +1,75 @@
+A1     [Given] Newton's second law: m q'' = F, with F = −dV/dq for a force that comes from a potential V(q).  [INPUT: the starting point]
+A2     [Definition] Kinetic energy T = (1/2) m q'^2 and Lagrangian L(q, q') = T − V(q).
+A3     [Step] Euler–Lagrange equation d/dt (∂L/∂q') − ∂L/∂q = 0, executed on L of A2.
+         d/dt(∂L/∂q') − ∂L/∂q = m*Derivative(q(t), (t, 2)) + Derivative(V(q(t)), q(t))
+A4     [Check] A3 is Newton's law A1: m q'' + V'(q) = 0, i.e. m q'' = −dV/dq = F.
+         A3 − (m q'' + V'(q)) = 0
+         CHECK: 0
+A5     [Definition] Momentum p = ∂L/∂q' (the conjugate momentum).  Here p = m q'.
+         ∂L/∂q' = m*qd
+A6     [Definition] Legendre transform: H(q, p) = p q' − L, with q' eliminated using A5.  This is the Hamiltonian.
+A7     [Step] Executed Legendre transform.
+         H(q, p) = V(q) + p^2/(2*m)
+         CHECK: H = p²/2m + V(q) (the total energy)
+A8     [Step] Hamilton's equations: q' = ∂H/∂p,  p' = −∂H/∂q, executed on A7.
+         q' = p/m
+         p' = -Derivative(V(q), q)
+A9     [Check] Hamilton's equations return Newton: q'' = d/dt(p/m) = p'/m = −V'(q)/m, so m q'' = −V' = F (A1).  The Hamiltonian form is F = ma rewritten, not new physics.
+         m q'' from A8 = -Derivative(V(q), q)   (A1 says −V'(q))
+         CHECK: 0
+B1     [Step] Energy is conserved: dH/dt = (∂H/∂q) q' + (∂H/∂p) p' = (∂H/∂q)(∂H/∂p) + (∂H/∂p)(−∂H/∂q) = 0.
+         dH/dt = 0
+         CHECK: 0
+B2     [Definition] Poisson bracket {f, g} = ∂f/∂q ∂g/∂p − ∂f/∂p ∂g/∂q.
+B3     [Step] {q, p} = 1, and any quantity's rate of change is f' = {f, H}, executed on f = q and f = p.
+         {q, p} = 1
+         {q, H} = p/m   (= q')
+         {p, H} = -Derivative(V(q), q)   (= p')
+B4     [Step] Liouville: the Hamiltonian flow in phase space (q, p) has zero divergence: ∂q'/∂q + ∂p'/∂p = ∂²H/∂q∂p − ∂²H/∂p∂q.  So a cloud of states keeps its phase-space volume.
+         divergence = 0
+         CHECK: 0
+C1     [Step] Harmonic oscillator, V = k q²/2: Hamilton's equations give q' = p/m, p' = −k q; q = cos(ω t) with ω = √(k/m) solves m q'' + k q = 0.
+         residual of m q'' + k q for q = cos(√(k/m) t): 0
+         ω = sqrt(k)/sqrt(m)
+         CHECK: 0
+C2     [Cited] The canonical ensemble: a system at temperature T has probability ∝ exp(−β H) with β = 1/(k_B T), phase-space cells of size h per degree of freedom, and N identical particles divided by N!.  [This is a postulate of statistical mechanics, not derived from F = ma; what it adds is the link from H to heat.]
+C3     [Definition] Ideal gas: H = Σ_i p_i²/(2m) (no V: free particles in a box of volume V; the walls are A9's elastic collisions).
+C4     [Step] One momentum integral ∫ exp(−β p²/2m) dp, executed.
+         ∫ = sqrt(2)*sqrt(pi)*sqrt(m)/sqrt(beta)
+C5     [Step] One particle in three dimensions: Z₁ = (V/h³)(2π m/β)^{3/2}.
+         Z1 = 2*sqrt(2)*pi^(3/2)*V*m^(3/2)/(beta^(3/2)*h^3)
+C6     [Cited] Stirling: ln N! ≈ N ln N − N for large N.
+C7     [Step] Free energy F = −k_B T ln Z and the pressure P = −∂F/∂V, executed.
+         P = N*T*k_B/V
+C8     [Check] PV = N k_B T: the ideal gas law.
+         P V − N k_B T = 0
+         CHECK: 0
+C9     [Step] Mean energy E = −∂ ln Z/∂β, executed (beta symbolic).
+         E = 3*N/(2*beta)  = 3*N*T*k_B/2
+         CHECK: (3/2) N k_B T
+C10    [Step] Entropy S = −∂F/∂T, written in terms of E = (3/2) N k_B T (C9); its slopes are the second operation S = Q/T.
+         ∂S/∂E = 3*N*k_B/(2*E_s)   (must equal 1/T = 3 N k_B/(2E))
+         ∂S/∂V = N*k_B/V   (must equal P/T = N k_B/V)
+         CHECK: 0, 0
+C11    [Result] The state-counting entropy S = k(N ln V + (3N/2) ln E) + S₀ assumed in build_ideal_gas.py (input I3) is now derived: C10 gives its derivatives, from the Hamiltonian of C3 and the canonical ensemble C2.  The remaining input of the ideal-gas chain is the postulate C2 and the constant k_B.
+C12    [Gap] k_B (and h) cannot be derived from F = ma, S = Q/T or the Hamiltonian: they are the constants that fix the units of T and of phase-space cells. ASSIGNED: k_B = 1.380649×10⁻²³ J/K (CODATA, exact since 2019).
+C13    [Cited] Used to build, not executed here: (i) quantum mechanics: replace the Poisson bracket by the commutator, {f, g} → [f, g]/(iħ): then B3's {q, p} = 1 becomes [q, p] = iħ and f' = {f, H} becomes the Heisenberg equation (Dirac 1925–26); (ii) field theory: H becomes an integral over a Hamiltonian density; (iii) general relativity has a Hamiltonian form (Arnowitt–Deser–Misner 1959); (iv) the Standard Model's Hamiltonian is the sum of gauge-field and matter terms.
+D1     [Given] The module's energies at one prime: E_red + E_blue = x·p + p²/2 + ℘(x; g₂, g₃) (maths.red_energy, maths.blue_energy).  [Read from ValaQuenta/modules/h_rb_hat/maths.py; checked numerically in D2.]
+D2     [Check] At (x, p, g₂, g₃) = (1, 1, 1, 0) and σ = 0 with one prime the module returns E_red + E_blue; this is 3061/1200.
+         maths.sigma_rb_evaluate(0, 1, 1, n_primes=1) total = 2.5508333333333333;  3061/1200 = 2.5508333333333333
+         CHECK: difference 0.00e+00
+D3     [Step] Treat D1 as a Hamiltonian H(x, p) and apply A8, executed.
+         x' = ∂H/∂p = p_m + x
+         p' = −∂H/∂x = -p_m - Derivative(wp(x), x)
+D4     [Step] Eliminate p: x'' = (∂x'/∂x) x' + (∂x'/∂p) p'.
+         x'' = x - Derivative(wp(x), x)
+         CHECK: x'' = x − ℘'(x)
+D5     [Definition] The σ-weighted Hamiltonian H_G = G·H with G(σ) = Σ_p p^(−σ) (the coupling the sum multiplies the energies by).
+D6     [Step] Hamilton's equations for H_G; σ enters only as G.
+         x'' = G^2*(x - Derivative(wp(x), x))
+         CHECK: G²(x − ℘'(x)): σ rescales time and does nothing else
+D7     [Result] What the chain says about Ĥ_RB's scalar form: it is a one-degree-of-freedom Hamiltonian of the standard kind A7 with the dilation term x·p added and ℘ as the potential; σ is a time scale G(σ) (D6).  The x·p term is the generator of the dilation x → e^s x; in D3 it is what puts the +x (and the +p) into x' = x + p, and so the growth term +x into x'' = x − ℘'(x).  Nothing in D1–D6 produces General Relativity, Yang–Mills or quantum mechanics: those need the extensions listed in C13.
+D8     [Open] Not attempted in this chain: (a) a derivation of the Euler/Navier–Stokes equations from the Hamiltonian chain (needs a continuum limit and a Newtonian-viscosity constitutive input); (b) the geostrophic balance from F = ma in a rotating frame; (c) any facet of Σ_RB.
+
+FAILED CHECKS: none
+steps: 34

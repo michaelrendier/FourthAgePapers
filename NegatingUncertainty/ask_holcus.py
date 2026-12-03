@@ -4,7 +4,7 @@ Runs the Circle Atlas viewports that bear on (x, p) and prints exactly what they
     python3 FourthAgePapers/NegatingUncertainty/ask_holcus.py"""
 import sys, os
 sys.path.insert(0, os.path.expanduser("~/Projects/ThePlace"))
-from ValaQuenta.modules.circle_atlas import maths as M
+from ValaQuenta.engines.foundations.circle_atlas import maths as M
 
 def show(r, depth=1):
     for k, v in r.items():

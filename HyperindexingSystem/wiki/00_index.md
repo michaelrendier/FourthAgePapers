@@ -41,7 +41,7 @@ Archive anchor: v00's file also sits, byte-identical, in the claude.ai Project a
 | [12](12_v11_semantic_ordinal.md) | v11 | **05-12** | `SemanticWordEngine/hyperwebster.py` | distinct: many-to-one, anagram-invariant |
 | [13](13_v12_prime_zero_index.md) | v12 | **05-19** | `VAPMIP/monad.py` | successful: lossy spelling address |
 | [14](14_v13_tn_firing_signature.md) | v13 | **06-14** | `VAPMIP/engines/e17_hyperindexing.py` | distinct: address is a permutation (argsort) |
-| [15](15_v14_valaquenta_module.md) | v14 | **06-28** | `ValaQuenta/modules/hyperwebster/` | successful: packaged v00 |
+| [15](15_v14_valaquenta_module.md) | v14 | **06-28** | `ValaQuenta/engines/language_and_semantics/hyperwebster/` | successful: packaged v00 |
 | [16](16_v15_vigenere_model.md) | v15 | **08-25** | `Kryptos/Ciphers/Vigenere.py`, `Kryptos/analysis.py` | the model; rotations, breaking tools |
 | [17](17_v16_debruijn_octonion_fold.md) | v16 | **08-30** | branch `data-storage-no-location` | sibling paper: fixed 64-bit fold, de Bruijn traversal |
 | [18](18_v17_layered_calendrical_index.md) | v17 | **09-25** | `VAPMIP/benchmarks/hyperwebster_baseline_bench.py` + audit | the claim of this paper, measured |
@@ -84,4 +84,4 @@ The axis this paper reads every version along:
 - Speed: `point_to_text` (v02) grows as about n^2.5; a forward Horner loop returns the identical address at n^1.8 (page 03). Every timing in pages 03, 18 and 23 that used `point_to_text` is an upper bound.
 - v16's fold runs from a local, unpushed branch; the notebook reads it with `git show` and stops working if the branch is renamed.
 - v15 notebook 02's pattern test takes word boundaries from the plaintext.
-- The exact (count vector, rank) address (v06 notebook 03) and the `rank1`/`unrank1` charset key (v10 notebook 02) are written in the notebooks, not in the engine home named by the paper stub (`ValaQuenta/modules/hyperwebster/`).
+- The exact (count vector, rank) address (v06 notebook 03) and the `rank1`/`unrank1` charset key (v10 notebook 02) are written in the notebooks, not in the engine home named by the paper stub (`ValaQuenta/engines/language_and_semantics/hyperwebster/`).

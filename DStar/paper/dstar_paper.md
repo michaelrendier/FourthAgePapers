@@ -30,7 +30,7 @@ d* ≈ 0.2463 is the base-10 position of the fixed point of x ↦ e^(−x), read
 | `OPEN` | the record says it is open |
 | `:CALCULATED` | a number a program in this directory printed |
 
-Code: `dstar_census.py`, `dstar_symbols.py`, `ceilings_derivation.py`, `bao_test.py` (all in `FourthAgePapers/DStar/`), `ValaQuenta/engine/constants.py`, `ValaQuenta/modules/inductive_onset_residual/`, `RiemannHypothesisProof/rhp/polar_field.py`. Convention A (name the file) for the census and the engine; Convention B (verbatim listing) for the two short mechanisms; Convention D (transcript) for the printed output.
+Code: `dstar_census.py`, `dstar_symbols.py`, `ceilings_derivation.py`, `bao_test.py` (all in `FourthAgePapers/DStar/`), `ValaQuenta/engine/constants.py`, `ValaQuenta/engines/operators/inductive_onset_residual/`, `RiemannHypothesisProof/rhp/polar_field.py`. Convention A (name the file) for the census and the engine; Convention B (verbatim listing) for the two short mechanisms; Convention D (transcript) for the printed output.
 
 ## 1. The symbols  `OURS`
 

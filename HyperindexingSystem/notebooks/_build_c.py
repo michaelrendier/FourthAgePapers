@@ -81,7 +81,7 @@ write("v09_callimachus_v09/02_charset_order_and_defects.ipynb", "# v09 · Charse
 code(V9),
 md("## The charset order is the only variable, and the code carries three\nSame 97 symbols, three orders: keyboard-row (v01–v07), Unicode codepoint (v09), and `a–z A–Z 0–9…` (v00 and the ValaQuenta module). One string, three integers."),
 code('''kb = load("PtolemyDesktop/Callimachus/HyperWebster-Data-Storage/hyperwebster.py", "kb").HyperWebster()
-vq = load("ValaQuenta/modules/hyperwebster/maths.py", "vq")
+vq = load("ValaQuenta/engines/language_and_semantics/hyperwebster/maths.py", "vq")
 uni = HW9()
 def addr_vq(s):                                # bijective form, ValaQuenta order, for comparison
     N = 97; a = 0

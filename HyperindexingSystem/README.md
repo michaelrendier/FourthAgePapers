@@ -80,7 +80,7 @@ enough shape to give it something to predict against.
 
 ## One Engine
 
-Home: `ValaQuenta/modules/hyperwebster/` (existing `horner_encode`/
+Home: `ValaQuenta/engines/language_and_semantics/hyperwebster/` (existing `horner_encode`/
 `horner_decode` core is the right reusable piece; the module's
 `fano_encode`/`monad_address` Cayley-Dickson layer is the `datastorage/` part of this
 project (formerly `DataStorageNoLocation`), not the plain-Horner part — kept in place, not touched here). Per the

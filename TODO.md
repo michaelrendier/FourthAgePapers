@@ -30,7 +30,7 @@
     TODO: chunk-size/minimal-charset engine work, day/month/year aggregator
     (reuse `Callimachus/HyperWebster-Data-Storage/hypergallery.py`'s
     `VectorAddress`/`master_address` rollup shape, don't reinvent), 0_RB
-    prediction run, engine in `ValaQuenta/modules/hyperwebster/`, wiki page
+    prediction run, engine in `ValaQuenta/engines/language_and_semantics/hyperwebster/`, wiki page
     (last).
 
 [ ] TheInterface — L_(I|O) describes a boundary from both sides at once;
@@ -169,17 +169,17 @@
       Claim: d* appears independently in Riemann zero spacing, prime desert geometry, and
       semantic field ground state. Same constant to 6 significant figures. Zero free parameters.
       Dataset: LMFDB zeros + Nicely prime gaps + Wikimedia frequency corpora
-      Engine: `ValaQuenta/modules/berry_keating/d_star_empirical.py`
+      Engine: `ValaQuenta/engines/riemann_and_primes/berry_keating/d_star_empirical.py`
 
 [ ] D2  — BAO convergence to OMEGA_ZS = W(1) = 0.56714
       Claim: BAO length scale ratio, normalized by H_hat_RB geometry, converges to W(1).
       Dataset: DESI DR1 BAO + SDSS eBOSS + Planck 2018
-      Engine: `ValaQuenta/modules/jwst/bao_lambert.py`
+      Engine: `ValaQuenta/engines/physics/jwst/bao_lambert.py`
 
 [ ] D3  — Zipf's Law IS the Prime Number Theorem
       Claim: Zipf exponent s = 1.00 (exactly the pole of ζ(s)) in every natural language corpus.
       Dataset: Leipzig corpora (300+ languages) + Wikimedia + Google Books Ngrams
-      Engine: `ValaQuenta/modules/hyperwebster/zipf_prime_test.py`
+      Engine: `ValaQuenta/engines/language_and_semantics/hyperwebster/zipf_prime_test.py`
 
 [ ] D4  — Cross-Language Riemann Zero Alignment
       Claim: Semantically equivalent words in all languages map to the same Riemann zero ordinal n.
@@ -190,56 +190,56 @@
       Claim: CMB acoustic peak positions correspond to Riemann zero imaginary parts × λ_SMMIP.
       One free parameter total (λ). ΛCDM uses six.
       Dataset: Planck 2018 COM_PowerSpect_CMB-TT-full_R3.01.fits + ACT DR6 + SPT-3G
-      Engine: `ValaQuenta/modules/jwst/cmb_riemann_peaks.py`
+      Engine: `ValaQuenta/engines/physics/jwst/cmb_riemann_peaks.py`
       Note: l_min=50 filter required in evaluator (see PTorrent TODO §9.1)
 
 [ ] D6  — Spectral Distance from BAO to Mass Gap
       Claim: Yang-Mills mass gap = spectral distance from σ=1 face to σ=½ face in H_hat_RB.
       Dataset: PDG Review 2024 lattice QCD glueball mass + DESI/SDSS BAO r_drag
-      Engine: `ValaQuenta/modules/berry_keating/mass_gap_spectral.py`
+      Engine: `ValaQuenta/engines/riemann_and_primes/berry_keating/mass_gap_spectral.py`
 
 [ ] D7  — Schumann Resonances: Zero-Parameter Prediction
       Claim: f_n = (c/2πR)√(n(n+1)) from geometry alone; no ionospheric fitting.
       Dataset: HeartMath Global Coherence Network + Kiel ELF monitoring
-      Engine: `ValaQuenta/modules/sonification/schumann_verify.py`
+      Engine: `ValaQuenta/engines/statistics_and_signal/sonification/schumann_verify.py`
 
 [ ] D8  — Navier-Stokes Turbulence at the Im(s)=0 Boundary
       Claim: Turbulence onset = loss of Cauchy-Riemann structure; CR residual spikes at Re_critical.
       Dataset: Johns Hopkins Turbulence Database (pyJHTDB)
-      Engine: `ValaQuenta/modules/noether/navier_stokes_cr.py`
+      Engine: `ValaQuenta/engines/physics/noether/navier_stokes_cr.py`
 
 [ ] D9  — Prime Gap Distribution as Chladni Node Spacing
       Claim: Normalised prime gaps follow same GUE distribution as Riemann zero spacings.
       Dataset: Oliveira prime gap table (10^18) + LMFDB zeros + Odlyzko high-zero tables
-      Engine: `ValaQuenta/modules/berry_keating/chladni_prime_gap.py`
+      Engine: `ValaQuenta/engines/riemann_and_primes/berry_keating/chladni_prime_gap.py`
 
 [ ] D10 — Gravitational Wave Ringdown and Noether Current Oscillations
       Claim: Post-merger ringdown QNM frequencies = H_hat_RB eigenvalues at σ=2.
       Dataset: GWTC-3 catalog, LIGO O3 Open Data (90 events)
-      Engine: `ValaQuenta/modules/noether/gw_ringdown.py`
+      Engine: `ValaQuenta/engines/physics/noether/gw_ringdown.py`
 
 [ ] D11 — Neural Oscillation Frequency Ratios as Riemann Zero Ratios
       Claim: EEG band ratios (theta/alpha/beta/gamma) match Riemann zero spacing ratios at σ=½.
       Dataset: PhysioNet EEGMMIDB (109 subjects) + OpenNeuro
-      Engine: `ValaQuenta/modules/noether/eeg_riemann_bands.py`
+      Engine: `ValaQuenta/engines/physics/noether/eeg_riemann_bands.py`
 
 [ ] D12 — The d* Gap as an Information-Theoretic Constant
       Claim: gap = OMEGA_ZS − d*·ln10 = 0.000707 appears as minimum detectable deviation
       across independent physical systems (Riemann zeros, prime gaps, CODATA constants).
       Dataset: LMFDB + Nicely prime gaps + CODATA 2022
-      Engine: `ValaQuenta/modules/berry_keating/gap_empirical.py`
+      Engine: `ValaQuenta/engines/riemann_and_primes/berry_keating/gap_empirical.py`
 
 [ ] D16 — Crawford / Navier-Stokes
       Claim: Crawford's open Q3 (3D turbulence PV breakdown) = Witches Hat brim (Ro=1 IS D*=1).
       FIX: Restore imaginary component w → Cauchy-Riemann → smooth at Ro=1.
       Dataset: Crawford thesis tables (Ro, Fr, PV values) — corpus already in VAPMIP
-      Engine: `ValaQuenta/modules/noether/crawford_rotating_outflow.py`
+      Engine: `ValaQuenta/engines/physics/noether/crawford_rotating_outflow.py`
 
 [ ] D17 — Pilot Wave Theory at Galactic Scale
       Claim: de Broglie-Bohm mechanics = H_hat_RB at σ=2. DM halo = quantum potential.
       Stars = Bohmian particles. Flat rotation curve = Stokes drift of l=0 cavity mode.
       Dataset: SPARC (d* confirmed twice P1/P2) + Bohm original papers
-      Engine: `ValaQuenta/galactic_cavity.py` (HelmholtzCavity + BohmianPotential + StokesDrift)
+      Engine: `ValaQuenta/working/engines_pending/galactic_cavity.py` (HelmholtzCavity + BohmianPotential + StokesDrift)
 
 ---
 

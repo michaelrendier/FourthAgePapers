@@ -1,6 +1,6 @@
 # v14 · ValaQuenta `hyperwebster`: Horner index + Fano path + SemanticWord
 
-*Claude Sonnet 5.5, 2026-09-29. Documents `ValaQuenta/modules/hyperwebster/{maths,tools,manifest}.py` (version 0.111). Notebook: [`v14_valaquenta_module/`](../notebooks/v14_valaquenta_module/).*
+*Claude Sonnet 5.5, 2026-09-29. Documents `ValaQuenta/engines/language_and_semantics/hyperwebster/{maths,tools,manifest}.py` (version 0.111). Notebook: [`v14_valaquenta_module/`](../notebooks/v14_valaquenta_module/).*
 
 **Dating.** Git: **2026-06-28**.
 

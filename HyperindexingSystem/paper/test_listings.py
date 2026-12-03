@@ -16,7 +16,7 @@ words = [""] + ["".join(p) for n in range(1, 4) for p in __import__("itertools")
 assert all(L1["address"]("a" + w, A26) - L1["address"](w, A26) == 26 ** len(w) for w in words)
 # the paper's Listing 2 and the ValaQuenta engine's scrambler are the same map (all 24,389 locations)
 import sys; sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "..")))
-from ValaQuenta.modules.basile import maths as B
+from ValaQuenta.engines.language_and_semantics.basile import maths as B
 engine_sc, engine_un = B.power_of_two_scrambler(N)
 assert all(sc(x) == engine_sc(x) and un(sc(x)) == engine_un(sc(x)) for x in range(N))
 print("paper/listings: all checks pass (Listing 2 == ValaQuenta basile.power_of_two_scrambler on every location)")

@@ -3,8 +3,8 @@ import sys, os, math, inspect
 sys.path.insert(0, os.path.expanduser("~/Projects/ThePlace"))
 import numpy as np
 from scipy.integrate import solve_ivp
-from ValaQuenta.modules.h_rb_hat import maths as H
-from ValaQuenta.modules.relativity import minkowski as Mk
+from ValaQuenta.engines.operators.h_rb_hat import maths as H
+from ValaQuenta.engines.physics.relativity import minkowski as Mk
 
 PHI = (1 + 5 ** .5) / 2
 print("== F1 audit: what does each facet function compute?")

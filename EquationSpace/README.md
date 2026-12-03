@@ -16,7 +16,7 @@ Equation space is the permutation space of all the equations that can be made fr
 | `GenerationalLineage/wiki/Equation-Space.md`, `engine/toolsets/equation_space.py` | EXPERIMENTAL toolset: steering through a family of equations by the gradient of a collapse function ρ(s) (Smith's Γ distance to a ray); fold-caustic classification; found the circle (centre i, radius √2) by descent, independently of the sedenion construction |
 | `SedenionSpectralRelativity/equation_space_engine.py` | the sedenion-side companion |
 | `FLUID_DATA_TODO.md` | "the algorithm lives in equation space, not on the server"; "not a Hamiltonian that lives in equation space, it IS equation space" (the author's own phrasing; not interpreted here) |
-| `ValaQuenta/modules/emerger`, `bracketing_firing_order` | the explored finite piece: bracketings and firing orders over the 15 imaginary units; the 10 {1,3,7}-shapes of 15 |
+| `ValaQuenta/engines/sedenion_algebra/emerger`, `bracketing_firing_order` | the explored finite piece: bracketings and firing orders over the 15 imaginary units; the 10 {1,3,7}-shapes of 15 |
 | `~/.claude/skills/spatial-simulation/references/spaces.md` §8 | the skill's record + stub (points, axes, motions; views not yet defined) |
 
 ## What is measured now (`ESTABLISHED:CALCULATED`, 2026-11-19; `equation_space.py`, results in `02_results.md`)

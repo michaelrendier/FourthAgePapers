@@ -11,7 +11,7 @@ print("text_index:", text_idx)
 print("fano_index:", fano_idx)
 print("length    :", n)
 assert T.decode_text(text_idx, n) == seq and T.verify(seq)'''),
-md("## The charset order is `a–z A–Z 0–9 punctuation space tab newline`\nThis is the order later carried into `ValaQuenta/modules/hyperwebster`."),
+md("## The charset order is `a–z A–Z 0–9 punctuation space tab newline`\nThis is the order later carried into `ValaQuenta/engines/language_and_semantics/hyperwebster`."),
 code('''print(fa.US_KEYBOARD_CHARS[:26], "...", repr(fa.US_KEYBOARD_CHARS[-3:]))
 print("index of 'a':", fa.USKeyboardMap.encode("a"), "| space:", fa.USKeyboardMap.encode(" "), "| newline:", fa.USKeyboardMap.encode("\\n"))'''),
 md("## This is not a bijection over strings: length is part of the address\nCharacter `a` has index 0, so every string of `a`s has integer 0. The stored `length` is what tells them apart. (The later versions v02 onward use *bijective* base-N and drop this need.)"),

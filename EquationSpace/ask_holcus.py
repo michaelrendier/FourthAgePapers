@@ -3,9 +3,9 @@ Prints exactly what the ValaQuenta engines answer; the predictions in 01_holcus_
    ValaQuenta/.venv/bin/python FourthAgePapers/EquationSpace/ask_holcus.py"""
 import sys, os
 sys.path.insert(0, os.path.expanduser("~/Projects/ThePlace"))
-from ValaQuenta.modules.bracketing_firing_order import maths as B
-from ValaQuenta.modules.emerger import maths as E
-from ValaQuenta.modules.circle_atlas import maths as A
+from ValaQuenta.engines.foundations.bracketing_firing_order import maths as B
+from ValaQuenta.engines.sedenion_algebra.emerger import maths as E
+from ValaQuenta.engines.foundations.circle_atlas import maths as A
 def show(r, d=1):
     for k, v in (r.items() if isinstance(r, dict) else enumerate(r)):
         if isinstance(v, dict): print("  "*d + str(k) + ":"); show(v, d + 1)

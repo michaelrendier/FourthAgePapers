@@ -1,4 +1,4 @@
-== Hamiltonian (oscillator H = ½(p²+q²))  [ESTABLISHED]  source: ValaQuenta/hamiltonian.py; modules/berry_keating
+== Hamiltonian (oscillator H = ½(p²+q²))  [ESTABLISHED]  source: ValaQuenta/working/engines_pending/hamiltonian.py; modules/berry_keating
    asked: where do (q, p) live under a Hamiltonian?
   to:
     ok: True
@@ -10,7 +10,7 @@
     ok: True
     residual: 3.1086244689504383e-15
     fibre: any H = f(q²+p²) has the circle as its orbit: f is free (a whole function), only the speed on the circle changes
-== Waveform (sinusoid)  [ESTABLISHED]  source: ValaQuenta/modules/sonification; angular_rank
+== Waveform (sinusoid)  [ESTABLISHED]  source: ValaQuenta/engines/statistics_and_signal/sonification; angular_rank
    asked: what is the partner of a wave?
   to:
     ok: True
@@ -20,7 +20,7 @@
     ok: True
     residual: 1.6697754290362354e-13
     fibre: projection angle ψ (a phase) and amplitude A: Re(e^{-iψ} z) is the same wave shifted; 2 free parameters
-== Lagrangian (stationary-action path, 'The Bicycle')  [ESTABLISHED]  source: ValaQuenta/modules/lagrangian; VAPMIP/lshs.py
+== Lagrangian (stationary-action path, 'The Bicycle')  [ESTABLISHED]  source: ValaQuenta/engines/physics/lagrangian; VAPMIP/lshs.py
    asked: what is p, from the action?
   to:
     ok: True
@@ -31,7 +31,7 @@
     ok: True
     residual: 4.5372039458868585e-07
     fibre: NOT the Lagrangian run backwards: L, 3L and L + d/dt(F) all give the same stationary path (action gradient ≈ 0 for each): scale and a total derivative are free, plus any f(L)
-== Berry–Keating H = xp (hyperbola; circle only after Wick rotation)  [ESTABLISHED]  source: ValaQuenta/modules/berry_keating
+== Berry–Keating H = xp (hyperbola; circle only after Wick rotation)  [ESTABLISHED]  source: ValaQuenta/engines/riemann_and_primes/berry_keating
    asked: what is H = xp?
   to:
     ok: False

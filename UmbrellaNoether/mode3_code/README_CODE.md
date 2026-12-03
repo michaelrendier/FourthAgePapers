@@ -50,11 +50,11 @@ jupyter notebook 04_language_embeddings_noether.ipynb
 
 ## Core Noether Engine
 
-The Noether Current engine is implemented in `/media/rendier/0123-4567/ValaQuenta/noether.py`
+The Noether Current engine is implemented in `/media/rendier/0123-4567/ValaQuenta/working/engines_pending/noether.py`
 
 ```python
-from ValaQuenta.noether import NoetherCurrents
-from ValaQuenta.semantic_word import SemanticWord
+from ValaQuenta.working.engines_pending.noether import NoetherCurrents
+from ValaQuenta.working.engines_pending.semantic_word import SemanticWord
 
 # Initialize
 noether = NoetherCurrents()

@@ -1,6 +1,6 @@
 # AI Construction Artefacts in FourthAgePapers
 
-**Status:** standard page, generated 2026-11-28; written by Claude Code (Claude Sonnet 5.5) at the author's direction. Master document, taxonomy and register: [`AI_CONSTRUCTION_ARTEFACTS.md`](https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md).
+**Status:** standard page, generated 2026-12-15; written by Claude Code (Claude Opus 5.5, claude-opus-5-5) at the author's direction. Master document, taxonomy and register: [`AI_CONSTRUCTION_ARTEFACTS.md`](https://github.com/michaelrendier/ContextPlease/blob/main/AI_CONSTRUCTION_ARTEFACTS.md).
 
 **What this is.** This project is built by a human and AI systems working together. An *AI construction artefact* is a result that an AI system reported as found when its inputs, labels, checks or the request itself had already fixed the answer. The code can be correct and run; the failure is that the result does not answer the question that was asked. Several early results in this work were of this kind; none was published on their strength, and each is recorded here and in the master document instead of deleted.
 
@@ -10,13 +10,25 @@
 
 ## Entries that affect this repository
 
+- **ACA-021**: the FermatMonster engine, the zero-tree and post-quantum N-shape papers and notebooks carry retraction banners (the "N-shape theorem" is not supported by its code); archive and autopsy in ValaQuenta.
 - **ACA-001**: Addenda IV, VI, VIII and IX carry retraction banners (the text is kept as written); README rows that said the mass gap was derived without fitting are rewritten. `DStar/bao_test.py` is the pre-registered test that first found no relation.
 
-## Statements changed here (6 lines in 5 files)
+## Statements changed here (17 lines in 16 files)
 
 The original text of every line is kept in the [changelog](https://github.com/michaelrendier/ContextPlease/blob/main/INFRACTIONS.md).
 
+- `FourthAgePapers/CryptoVulnerability/MITRE_UPDATE_20260617.md` (1)
+- `FourthAgePapers/CryptoVulnerability/paper_outline.md` (1)
+- `FourthAgePapers/CryptoVulnerability/post_quantum_nshape.md` (1)
+- `FourthAgePapers/CryptoVulnerability/pqc_nshape_engine.py` (1)
+- `FourthAgePapers/FermatMonster/00_holcus_vision.ipynb` (1)
+- `FourthAgePapers/FermatMonster/01_predictions.ipynb` (1)
+- `FourthAgePapers/FermatMonster/03_results.ipynb` (1)
 - `FourthAgePapers/README.md` (2)
+- `FourthAgePapers/ZeroTree/00_holcus_vision.ipynb` (1)
+- `FourthAgePapers/ZeroTree/engine/telperion_engine.py` (1)
+- `FourthAgePapers/ZeroTree/notebooks/03_fermat_survival.ipynb` (1)
+- `FourthAgePapers/ZeroTree/notebooks/04_telperion.ipynb` (1)
 - `FourthAgePapers/addenda/addendum_IV_UF_mass_gap.md` (1)
 - `FourthAgePapers/addenda/addendum_IX_bell_critique.md` (1)
 - `FourthAgePapers/addenda/addendum_VIII_BAO_mass_gap.md` (1)

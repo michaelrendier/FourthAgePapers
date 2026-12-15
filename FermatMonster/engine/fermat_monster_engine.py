@@ -1,3 +1,10 @@
+# RETRACTED 2026-12-15 (ACA-021). This file's headline claim ("the Generalized N-Shape Fermat Equation IS the Monster Group and its 70 siblings; the 71 VOAs are the
+# complete Fermat map"; "THEOREM"; "VERIFIED") is not supported by the code below: Fermat's equation never enters a function (an "N-shape" is a residue mod 16 of a Coxeter
+# number or a prime); fermat_n_shape_map returns full_coverage = True for any list of primes (the covered set is the union of a set and its complement); several verdicts are
+# typed constants or literal True; wiles_noether_* check an identity of their own definitions; pi_from_monster has no null. The arithmetic facts inside (the Niemeier gap
+# mod 16, the McKay decompositions, the mod-16 pattern of the j-coefficients) are real and are recomputed from definitions in
+# ValaQuenta/engines/number_theory_and_crypto/nightmare_group. Autopsy, replacement table and specimen tests: ValaQuenta/archive/ACA-021_fermat_monster_engine/README.md and
+# ValaQuenta/tests/test_aca_021_fermat_monster.py. The frozen original is in that archive directory. The text below is kept as written; each affected docstring is marked.
 # NOTE (2026-11-30): the maintained, tested engine for this material is ValaQuenta/engines/number_theory_and_crypto/nightmare_group (the 71 holomorphic c = 24 VOAs checked, the slot map, the Fermat side); the Niemeier gap is
 # ValaQuenta/engines/sedenion_algebra/hypergon_constructibility. This file is kept as written.
 """
@@ -100,6 +107,7 @@ ZD_CONSTELLATIONS_ODD = [
 
 def cd_tower_check() -> Dict:
     """
+    RETRACTED (ACA-021): the R, H and O rows are typed constants (norm_product 1.0); measured, dimensions 2, 4, 8 give 0.0 and 16 gives 0.50. Replacement: nightmare_group.cd_norm_failures.
     Test the multiplicative norm |ab| = |a||b| at each Cayley-Dickson step.
 
     For unit vectors a, b in dimension n: if the CD norm holds, |ab|=1.
@@ -246,6 +254,7 @@ def sed_mul(a: List[float], b: List[float]) -> List[float]:
 
 def mckay_observation() -> Dict:
     """
+    RETRACTED (ACA-021): compares typed tables with each other; the sector remarks are numerology. Replacement: nightmare_group.mckay_thompson_check.
     McKay (1979): j(τ) = 1/q + 744 + 196884·q + 21493760·q² + ...
     c₁ = 196884 = 196883 + 1 = dim(Monster smallest non-trivial irrep) + dim(trivial)
     c₂ = 21493760 = 21296876 + 196883 + 1 = sum of first three Monster irrep dims
@@ -330,6 +339,7 @@ def mckay_observation() -> Dict:
 
 def j_sedenion_map() -> Dict:
     """
+    RETRACTED (ACA-021): seven typed coefficients, no null. Replacement: nightmare_group.j_coefficients_mod_16.
     Map every j-function coefficient (n=0..6) to its sedenion sector via mod 16.
 
     Prediction: the distribution of sectors is NOT uniform — the j-function
@@ -364,6 +374,7 @@ def j_sedenion_map() -> Dict:
 
 def fermat_niemeier_bridge() -> Dict:
     """
+    RETRACTED (ACA-021): B1 and B2 are typed; B3 and the "ZD forces both" statement have no code; B4 counts are real but independent of the algebra. Replacement: nightmare_group.gap_and_fill, fermat_curve_counts.
     Show that ZD at dim=16 forces BOTH FLT extinction AND the Niemeier gap simultaneously.
 
     The shared mechanism:
@@ -552,6 +563,7 @@ def t32_nilpotency_check() -> Dict:
 
 def wiles_noether_check() -> Dict:
     """
+    RETRACTED (ACA-021): the product J_red x J_blue = e^-E is an identity of the two definitions; E is fixed; "VERIFIED" is a tautology and says nothing about modularity or FLT.
     Structural (non-computational) verification of:
         Wiles' Modularity Theorem = Noether conservation at σ=½
 
@@ -633,6 +645,7 @@ def wiles_noether_check() -> Dict:
 
 def frey_curve_sedenion_map() -> Dict:
     """
+    RETRACTED (ACA-021): takes no input; every number is a typed constant or n % 16 of one; is_theorem is a literal True. Replacement: nightmare_group.frey_discriminant_check (computed); level-lowering is CITED, not computed.
     Map the Frey curve to sedenion sectors via its discriminant and Ribet level.
 
     Frey curve: E: y² = x(x - a^p)(x + b^p)   [hypothetical FLT solution a^p+b^p=c^p]
@@ -735,6 +748,7 @@ def frey_curve_sedenion_map() -> Dict:
 
 def j_mod16_theorem() -> Dict:
     """
+    ARITHMETIC KEPT, CLAIM RETRACTED (ACA-021): the tau table is typed and the Monster-prime connection is a coincidence stated as a cause. Replacement: nightmare_group.j_mod16_theorem_check (tau from Jacobi's identity).
     Prove exactly why j-function coefficients c(n) mod 16 are in the even sector
     for n=0..6 but c(7) ≡ 15 (mod 16) = e₁₅ (prime sector, Monster gap element).
 
@@ -889,6 +903,7 @@ def j_mod16_theorem() -> Dict:
 
 def wiles_noether_formal() -> Dict:
     """
+    RETRACTED (ACA-021): an identity of the definitions; the symmetry check compares two spellings of one expression; the FLT contradiction is not computed.
     Formal derivation: Wiles' modularity theorem = Noether conservation at σ=k/2.
 
     For a weight-k modular form L(f,s):
@@ -1034,6 +1049,7 @@ def wiles_noether_formal() -> Dict:
 
 def pi_from_monster() -> Dict:
     """
+    RETRACTED (ACA-021): verified is a literal True, j(tau*) is a typed integer, the Moonshine-prime check has no null, 1103 is one constant chosen after the fact. Replacement: nightmare_group.heegner_j_values.
     Derivation of π from the Monster Group.
 
     THE PATHWAY THROUGH IRRATIONALITY:
@@ -1270,6 +1286,7 @@ def pi_from_monster() -> Dict:
 
 def fermat_n_shape_map() -> Dict:
     """
+    RETRACTED (ACA-021): full_coverage is True for any list of primes (monster_shapes is the gap itself); Fermat's equation does not enter. Replacement: nightmare_group.gap_and_fill (output follows its prime list; exact control).
     THE CENTRAL RESULT (v0.300):
 
     Map each of the 16 sedenion N-shapes to its VOA covering source.

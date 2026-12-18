@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "FourthAgePapers"
+license: GPL-3.0-only
+repository-code: "https://github.com/michaelrendier/FourthAgePapers"
+authors:
+  - family-names: Allison
+    given-names: Cody Michael
+    alias: Michael Rendier
+    email: the.wandering.god@gmail.com
+    orcid: "https://orcid.org/0009-0007-7239-6760"
+abstract: >-
+  Each paper makes a single falsifiable claim. The engine derives and tests it. The notebooks record the derivation. The wiki page is written last.
